@@ -1,0 +1,33 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+
+# Vivado generated & build directories
+*.cache/
+*.runs/
+*.sim/
+*.hw/
+*.ip_user_files/
+*.gen/
+.Xil/
+
+# Vivado logs, journals & temp files
+vivado*.log
+vivado*.jou
+vivado*.str
+vivado_*.backup.*
+*.log
+*.jou
+*.str
+dfx_runtime.txt
+.hbs/
+
+# Bitstreams & binaries
+*.bit
+*.bin
+*.ltx
+
+# OS junk
+.DS_Store
+Thumbs.db
