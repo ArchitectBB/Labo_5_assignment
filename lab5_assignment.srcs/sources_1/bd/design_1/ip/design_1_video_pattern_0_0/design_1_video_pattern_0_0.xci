@@ -66,8 +66,10 @@
         "iRst": [ { "direction": "in" } ],
         "oCountH": [ { "direction": "in", "size_left": "9", "size_right": "0" } ],
         "oCountV": [ { "direction": "in", "size_left": "9", "size_right": "0" } ],
-        "iShapeX": [ { "direction": "in", "size_left": "9", "size_right": "0" } ],
-        "iShapeY": [ { "direction": "in", "size_left": "9", "size_right": "0" } ],
+        "iShape1X": [ { "direction": "in", "size_left": "9", "size_right": "0" } ],
+        "iShape1Y": [ { "direction": "in", "size_left": "9", "size_right": "0" } ],
+        "iShape2X": [ { "direction": "in", "size_left": "9", "size_right": "0" } ],
+        "iShape2Y": [ { "direction": "in", "size_left": "9", "size_right": "0" } ],
         "iShapeSize": [ { "direction": "in", "size_left": "5", "size_right": "0" } ],
         "oBlue": [ { "direction": "out", "size_left": "7", "size_right": "0" } ],
         "oGreen": [ { "direction": "out", "size_left": "7", "size_right": "0" } ],
@@ -76,5 +78,5 @@
       }
     }
   },
-  "checksum": "c587678d"
+  "checksum": "dbc2a0b7"
 }

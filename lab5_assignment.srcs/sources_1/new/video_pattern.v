@@ -18,7 +18,8 @@ module video_pattern #(
     input wire iClk, iRst,
     input wire [H_bits-1:0] oCountH,
     input wire [V_bits-1:0] oCountV,
-    input wire [9:0] iShapeX, iShapeY,
+    input wire [9:0] iShape1X, iShape1Y,
+    input wire [9:0] iShape2X, iShape2Y,
     input wire [5:0] iShapeSize,
     output wire [7:0] oBlue,
     output wire [7:0] oGreen,
@@ -35,17 +36,22 @@ module video_pattern #(
         if ((oCountH < WIDTH) && (oCountV < HEIGHT)) begin  // <!!! anders tel je 1 pixel te veel <== beginnen tellen van nul
         // active writing gebied
             r_oActive <= 1;
-            if ((oCountH >= iShapeX && oCountH < iShapeX + iShapeSize) && (oCountV >= iShapeY && oCountV < iShapeY + iShapeSize)) begin
+            if ((oCountH >= iShape1X && oCountH < iShape1X + iShapeSize) && (oCountV >= iShape1Y && oCountV < iShape1Y + iShapeSize)) begin
                 r_oRed <= 255;
                 r_oGreen <= 0;
                 r_oBlue <= 0;   
+            end
+            else if ((oCountH >= iShape2X && oCountH < iShape2X + iShapeSize) && (oCountV >= iShape2Y && oCountV < iShape2Y + iShapeSize)) begin
+                r_oRed <= 0;
+                r_oGreen <= 255;
+                r_oBlue <= 0;   
             end 
-               else begin
-                    r_oRed <= 0;
-                    r_oGreen <= 0;
-                    r_oBlue <= 0;
-               
-               end
+           else begin
+                r_oRed <= 0;
+                r_oGreen <= 0;
+                r_oBlue <= 0;
+           
+           end
         end
         else begin
             r_oActive <= 0;

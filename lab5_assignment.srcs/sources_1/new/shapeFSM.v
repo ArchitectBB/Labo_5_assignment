@@ -84,7 +84,7 @@ module shapeFSM #(
                   (rFSM_current == sPushRight);
                   
   timer_1s #(
-    .CLK_FREQ(CLK_FREQ / 10) // 10 pulses per second (or CLK_FREQ for 1/sec)
+    .CLK_FREQ((800 * 525) // for updating once per frame each, one pixel per clock cyle => H_TOT*V_TOT = total amount of cycles per frame
   ) timer_inst (
     .iClk(iClk),
     .iRst(iRst),
