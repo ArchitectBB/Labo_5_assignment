@@ -17,7 +17,7 @@ module shapeFSM #(
   localparam sPushLeft    = 3'b100;
   localparam sPushRight  = 3'b101;
   
-  localparam [9:0] increase = 10;
+  localparam [9:0] increase = 1;
   
   reg[2:0] rFSM_current, wFSM_next;
   
@@ -84,7 +84,7 @@ module shapeFSM #(
                   (rFSM_current == sPushRight);
                   
   timer_1s #(
-    .CLK_FREQ((800 * 525) // for updating once per frame each, one pixel per clock cyle => H_TOT*V_TOT = total amount of cycles per frame
+    .CLK_FREQ(800 * 525) // for updating once per frame each, one pixel per clock cyle => H_TOT*V_TOT = total amount of cycles per frame
   ) timer_inst (
     .iClk(iClk),
     .iRst(iRst),
