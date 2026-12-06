@@ -118,14 +118,14 @@ begin
         // bordersize = 4
         
         else if (rFSM_current == sPushUp) begin
-            if (r_oTurretAngle <= 180)
-                r_oTurretAngle <= r_oTurretAngle + 20; // reversed from intuition because y is counted from the top, 4 ==> this is the bodrer
+            if (r_oTurretAngle + 20 <= 180)
+                r_oTurretAngle <= r_oTurretAngle + 1; // reversed from intuition because y is counted from the top, 4 ==> this is the bodrer
     
         end
         
         else if (rFSM_current == sPushDown) begin
-                if (r_oTurretAngle >= 0)
-                    r_oTurretAngle <= r_oTurretAngle - 20;
+                if (r_oTurretAngle -20 >= 0)
+                    r_oTurretAngle <= r_oTurretAngle - 1;
     
         end
         

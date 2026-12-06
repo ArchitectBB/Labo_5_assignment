@@ -47,7 +47,19 @@ module video_pattern #(
                 r_oRed <= 0;
                 r_oGreen <= 255;
                 r_oBlue <= 0;   
-            end 
+            end
+            else if ((oCountH >= iTurret1X && oCountH < iTurret1X + 6) &&
+                     (oCountV >= iTurret1Y && oCountV < iTurret1Y + 6)) begin
+                r_oRed   <= 150;
+                r_oGreen <= 150;
+                r_oBlue  <= 255;
+            end
+            else if ((oCountH >= iTurret2X && oCountH < iTurret2X + 6) &&
+                     (oCountV >= iTurret2Y && oCountV < iTurret2Y + 6)) begin
+                r_oRed   <= 150;
+                r_oGreen <= 255;
+                r_oBlue  <= 150;
+            end
             else if (oCountV >= rGroundY) begin // ground
                 r_oRed   <= 203;
                 r_oGreen <= 189;

@@ -45,10 +45,9 @@ module video_decoder #(
             rCountH <= 0;
             rCountV <= 0;
             iVDE_previous <= 0;
-            oPushUp <= 0;
-            oPushDown <= 0;
-            oPushLeft <= 0;
-            oPushRight <= 0;
+            oP1Up <= 0;
+            oP1Down <= 0; oP1Left <= 0; oP1Right <= 0; oP1Shoot <= 0;
+            oP2Up <= 0; oP2Down <= 0; oP2Left <= 0; oP2Right <= 0; oP2Shoot <= 0;
         end
         else begin
             if (iVSync) begin // at the end of the frame
@@ -64,7 +63,6 @@ module video_decoder #(
             
             if (iVDE) begin // in active region
                 rCountH <= rCountH + 1;
-                if (rCountV == ARROW_V) begin
                     if (rCountV == KEY_V) begin
                         if      (rCountH == P2_UP_H)    oP2Up    <= (wRed > 128);
                         else if (rCountH == P2_DOWN_H)  oP2Down  <= (wRed > 128);
@@ -76,8 +74,7 @@ module video_decoder #(
                         else if (rCountH == P1_LEFT_H)  oP1Left  <= (wRed > 128);
                         else if (rCountH == P1_RIGHT_H) oP1Right <= (wRed > 128);
                         else if (rCountH == P1_SHOOT_H) oP1Shoot <= (wRed > 128);
-                    end
-                end   
+                    end  
             end
            
 

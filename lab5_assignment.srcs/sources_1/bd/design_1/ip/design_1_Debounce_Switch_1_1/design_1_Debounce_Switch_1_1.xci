@@ -2,7 +2,7 @@
   "schema": "xilinx.com:schema:json_instance:1.0",
   "ip_inst": {
     "xci_name": "design_1_Debounce_Switch_1_1",
-    "cell_name": "iPushDown",
+    "cell_name": "P1_iPushDown",
     "component_reference": "xilinx.com:module_ref:Debounce_Switch:1.0",
     "ip_revision": "1",
     "gen_directory": "../../../../../../lab5_assignment.gen/sources_1/bd/design_1/ip/design_1_Debounce_Switch_1_1",
@@ -66,5 +66,5 @@
       }
     }
   },
-  "checksum": "98659f00"
+  "checksum": "26b6694f"
 }

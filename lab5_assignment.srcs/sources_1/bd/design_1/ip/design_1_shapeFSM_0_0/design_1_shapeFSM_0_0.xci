@@ -2,7 +2,7 @@
   "schema": "xilinx.com:schema:json_instance:1.0",
   "ip_inst": {
     "xci_name": "design_1_shapeFSM_0_0",
-    "cell_name": "player_1_Red",
+    "cell_name": "player_1_Blue",
     "component_reference": "xilinx.com:module_ref:shapeFSM:1.0",
     "ip_revision": "1",
     "gen_directory": "../../../../../../lab5_assignment.gen/sources_1/bd/design_1/ip/design_1_shapeFSM_0_0",
@@ -49,10 +49,14 @@
         "iPushDown": [ { "direction": "in" } ],
         "iPushLeft": [ { "direction": "in" } ],
         "iPushRight": [ { "direction": "in" } ],
+        "iPushShoot": [ { "direction": "in" } ],
         "oShapeX": [ { "direction": "out", "size_left": "9", "size_right": "0" } ],
-        "oShapeY": [ { "direction": "out", "size_left": "9", "size_right": "0" } ]
+        "oShapeY": [ { "direction": "out", "size_left": "9", "size_right": "0" } ],
+        "oTurretAngle": [ { "direction": "out", "size_left": "7", "size_right": "0" } ],
+        "oTurretX": [ { "direction": "out", "size_left": "9", "size_right": "0" } ],
+        "oTurretY": [ { "direction": "out", "size_left": "9", "size_right": "0" } ]
       }
     }
   },
-  "checksum": "68413427"
+  "checksum": "bd5069e3"
 }
