@@ -108,19 +108,19 @@ module shapeFSM #(
         r_oShapeY <= r_oShapeY;
     end
     else if (rFSM_current == sPushUp) begin
-        r_oShapeY <= r_oShapeY - increase; // reversed from intuition because y is counted from the top
+        r_oShapeY <= (r_oShapeY >= 4 + increase) ? r_oShapeY - increase : 10'd4; // reversed from intuition because y is counted from the top
         
     end
     else if (rFSM_current == sPushDown) begin
-            r_oShapeY <= r_oShapeY + increase;
+            r_oShapeY <= (r_oShapeY + increase <= 416) ? r_oShapeY + increase : 10'd416;
     end
     else if (rFSM_current == sPushLeft) begin
 
-            r_oShapeX <= r_oShapeX - increase;
+            r_oShapeX <= (r_oShapeX >= 4 + increase) ? r_oShapeX - increase : 10'd4;
     end
     else if (rFSM_current == sPushRight) begin
   
-            r_oShapeX <= r_oShapeX + increase;
+            r_oShapeX <= (r_oShapeX + increase <= 576) ? r_oShapeX + increase : 10'd576;
     end
 
     end

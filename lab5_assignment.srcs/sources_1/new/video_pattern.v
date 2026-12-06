@@ -52,6 +52,8 @@ module video_pattern #(
                 r_oBlue <= 0;
            
            end
+            if (oCountH < 4 || oCountH >= WIDTH - 4 || oCountV < 4 || oCountV >= HEIGHT - 4)
+                {r_oRed, r_oGreen, r_oBlue} <= 24'hFFFFFF;
         end
         else begin
             r_oActive <= 0;
