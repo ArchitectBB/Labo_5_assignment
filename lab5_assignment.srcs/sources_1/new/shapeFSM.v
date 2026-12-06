@@ -1,15 +1,18 @@
 `timescale 1ns / 1ps
 
 module shapeFSM #(
-    parameter CLK_FREQ = 25_000_000
+    parameter CLK_FREQ = 25_000_000,
+    parameter start_x = 290
     )
     (
     input  wire iClk, iRst, 
-    input  wire iPushUp, iPushDown, iPushLeft, iPushRight,
-    output wire [9:0] oShapeX, oShapeY
+    input wire [5:0] iShapeSize,
+    input  wire iPushUp, iPushDown, iPushLeft, iPushRight, iPushShoot,
+    output wire [9:0] oShapeX, oShapeY,
+    output wire [7:0] oTurretAngle,
+    output wire [9:0] oTurretX, oTurretY
     );
     
-  // 0. State definition
   localparam sInit    = 3'b000;
   localparam sIdle    = 3'b001;
   localparam sPushUp    = 3'b010;
@@ -53,7 +56,7 @@ module shapeFSM #(
       sPushUp:    if (iPushUp == 1)
                     wFSM_next <= sPushUp;
                   else
-                    wFSM_next <= sIdle; // Of naar een sToggleUp state indien nodig
+                    wFSM_next <= sIdle;
                     
       sPushDown:  if (iPushDown == 1)
                     wFSM_next <= sPushDown;
@@ -73,8 +76,7 @@ module shapeFSM #(
       default:  wFSM_next <= sInit;
     endcase
   end
-  
-  // 3. Output logic
+ 
 
 
   wire wPulse;
@@ -82,6 +84,12 @@ module shapeFSM #(
                   (rFSM_current == sPushDown) ||
                   (rFSM_current == sPushLeft) ||
                   (rFSM_current == sPushRight);
+  reg [9:0] r_oShapeX;
+  reg [7:0] r_oTurretAngle;
+  reg  [9:0] r_oTurretX, r_oTurretY;
+  wire [9:0] oGroundY;
+  wire [9:0] TankCenterX =  r_oShapeX + iShapeSize/2;
+  
                   
   timer_1s #(
     .CLK_FREQ(800 * 525) // for updating once per frame each, one pixel per clock cyle => H_TOT*V_TOT = total amount of cycles per frame
@@ -92,43 +100,60 @@ module shapeFSM #(
     .oQ(wPulse)
   );
   
+  ground_y ground_y_inst(.iX(TankCenterX), .oGroundY(oGroundY));
   
-  reg [9:0] r_oShapeX, r_oShapeY;
+  
+  
   always @(posedge iClk)
-  begin
-    
+begin
     if (rFSM_current == sInit) begin
-        r_oShapeX <= 290;
-        r_oShapeY <= 210;
+        r_oShapeX <= start_x;
+        r_oTurretAngle <= 40;
     end
    
-   else if (wPulse) begin
-    if (rFSM_current == sIdle) begin
-        r_oShapeX <= r_oShapeX;
-        r_oShapeY <= r_oShapeY;
-    end
-    else if (rFSM_current == sPushUp) begin
-        r_oShapeY <= (r_oShapeY >= 4 + increase) ? r_oShapeY - increase : 10'd4; // reversed from intuition because y is counted from the top
+    else if (wPulse) begin
+        if (rFSM_current == sIdle) begin
+            r_oShapeX <= r_oShapeX;
+        end
+        // bordersize = 4
         
-    end
-    else if (rFSM_current == sPushDown) begin
-            r_oShapeY <= (r_oShapeY + increase <= 416) ? r_oShapeY + increase : 10'd416;
-    end
-    else if (rFSM_current == sPushLeft) begin
-
-            r_oShapeX <= (r_oShapeX >= 4 + increase) ? r_oShapeX - increase : 10'd4;
-    end
-    else if (rFSM_current == sPushRight) begin
-  
-            r_oShapeX <= (r_oShapeX + increase <= 576) ? r_oShapeX + increase : 10'd576;
-    end
-
-    end
+        else if (rFSM_current == sPushUp) begin
+            if (r_oTurretAngle <= 180)
+                r_oTurretAngle <= r_oTurretAngle + 20; // reversed from intuition because y is counted from the top, 4 ==> this is the bodrer
     
-  end
+        end
+        
+        else if (rFSM_current == sPushDown) begin
+                if (r_oTurretAngle >= 0)
+                    r_oTurretAngle <= r_oTurretAngle - 20;
+    
+        end
+        
+        else if (rFSM_current == sPushLeft) begin
+                if (r_oShapeX >= 4 + increase)
+                    r_oShapeX <= r_oShapeX - increase;
+        end
+        else if (rFSM_current == sPushRight) begin
+                if (r_oShapeX + increase <= 576) 
+                    r_oShapeX <=  r_oShapeX + increase;
+        end
 
+    end
+    r_oTurretX <= TankCenterX + 18 - (r_oTurretAngle / 5);
+
+    if (r_oTurretAngle <= 90)
+        r_oTurretY <= oShapeY - (r_oTurretAngle / 5);
+    else
+        r_oTurretY <= oShapeY - ((180 - r_oTurretAngle) / 5);
+    
+end
+    
     assign oShapeX = r_oShapeX;
-    assign oShapeY = r_oShapeY;
+    assign oShapeY = oGroundY - (iShapeSize / 2);
+    
+    assign oTurretAngle = r_oTurretAngle;
+    assign oTurretX     = r_oTurretX;
+    assign oTurretY     = r_oTurretY;
   
 endmodule
 

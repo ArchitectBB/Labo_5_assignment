@@ -10,15 +10,15 @@
       "component_parameters": {
         "WIDTH": [ { "value": "1280", "resolve_type": "user", "format": "long", "usage": "all" } ],
         "V_bits": [ { "value": "11", "resolve_type": "user", "format": "long", "usage": "all" } ],
-        "HEIGHT": [ { "value": "1280", "resolve_type": "user", "format": "long", "usage": "all" } ],
-        "H_bits": [ { "value": "11", "resolve_type": "user", "format": "long", "usage": "all" } ],
+        "HEIGHT": [ { "value": "720", "resolve_type": "user", "format": "long", "usage": "all" } ],
+        "H_bits": [ { "value": "10", "resolve_type": "user", "format": "long", "usage": "all" } ],
         "Component_Name": [ { "value": "design_1_video_decoder_0_0", "resolve_type": "user", "usage": "all" } ]
       },
       "model_parameters": {
         "WIDTH": [ { "value": "1280", "resolve_type": "generated", "format": "long", "usage": "all" } ],
         "V_bits": [ { "value": "11", "resolve_type": "generated", "format": "long", "usage": "all" } ],
-        "HEIGHT": [ { "value": "1280", "resolve_type": "generated", "format": "long", "usage": "all" } ],
-        "H_bits": [ { "value": "11", "resolve_type": "generated", "format": "long", "usage": "all" } ]
+        "HEIGHT": [ { "value": "720", "resolve_type": "generated", "format": "long", "usage": "all" } ],
+        "H_bits": [ { "value": "10", "resolve_type": "generated", "format": "long", "usage": "all" } ]
       },
       "project_parameters": {
         "ARCHITECTURE": [ { "value": "zynq", "resolve_type": "generated", "usage": "all" } ],
@@ -51,12 +51,18 @@
         "iVDE": [ { "direction": "in" } ],
         "iVSync": [ { "direction": "in" } ],
         "iData": [ { "direction": "in", "size_left": "23", "size_right": "0" } ],
-        "oPushUp": [ { "direction": "out" } ],
-        "oPushDown": [ { "direction": "out" } ],
-        "oPushLeft": [ { "direction": "out" } ],
-        "oPushRight": [ { "direction": "out" } ]
+        "oP1Up": [ { "direction": "out" } ],
+        "oP1Down": [ { "direction": "out" } ],
+        "oP1Left": [ { "direction": "out" } ],
+        "oP1Right": [ { "direction": "out" } ],
+        "oP1Shoot": [ { "direction": "out" } ],
+        "oP2Up": [ { "direction": "out" } ],
+        "oP2Down": [ { "direction": "out" } ],
+        "oP2Left": [ { "direction": "out" } ],
+        "oP2Right": [ { "direction": "out" } ],
+        "oP2Shoot": [ { "direction": "out" } ]
       }
     }
   },
-  "checksum": "de42eb4e"
+  "checksum": "55a05957"
 }

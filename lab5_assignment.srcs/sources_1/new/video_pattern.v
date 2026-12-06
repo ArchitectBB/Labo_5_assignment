@@ -18,8 +18,8 @@ module video_pattern #(
     input wire iClk, iRst,
     input wire [H_bits-1:0] oCountH,
     input wire [V_bits-1:0] oCountV,
-    input wire [9:0] iShape1X, iShape1Y,
-    input wire [9:0] iShape2X, iShape2Y,
+    input wire [9:0] iShape1X, iShape1Y, iTurret1X, iTurret1Y,
+    input wire [9:0] iShape2X, iShape2Y, iTurret2X, iTurret2Y,
     input wire [5:0] iShapeSize,
     output wire [7:0] oBlue,
     output wire [7:0] oGreen,
@@ -31,21 +31,28 @@ module video_pattern #(
     reg [7:0] r_oRed;
     
     reg r_oActive;
+    wire [9:0] rGroundY;
+    ground_y ground_y_inst(.iX(oCountH), .oGroundY(rGroundY));
     
     always @(posedge iClk) begin
         if ((oCountH < WIDTH) && (oCountV < HEIGHT)) begin  // <!!! anders tel je 1 pixel te veel <== beginnen tellen van nul
         // active writing gebied
             r_oActive <= 1;
-            if ((oCountH >= iShape1X && oCountH < iShape1X + iShapeSize) && (oCountV >= iShape1Y && oCountV < iShape1Y + iShapeSize)) begin
+            if ((oCountH >= iShape1X && oCountH < iShape1X + iShapeSize) && (oCountV >= iShape1Y && oCountV < iShape1Y + iShapeSize/2)) begin
                 r_oRed <= 255;
                 r_oGreen <= 0;
-                r_oBlue <= 0;   
+                r_oBlue <= 255;   
             end
-            else if ((oCountH >= iShape2X && oCountH < iShape2X + iShapeSize) && (oCountV >= iShape2Y && oCountV < iShape2Y + iShapeSize)) begin
+            else if ((oCountH >= iShape2X && oCountH < iShape2X + iShapeSize) && (oCountV >= iShape2Y && oCountV < iShape2Y + iShapeSize/2)) begin
                 r_oRed <= 0;
                 r_oGreen <= 255;
                 r_oBlue <= 0;   
             end 
+            else if (oCountV >= rGroundY) begin // ground
+                r_oRed   <= 203;
+                r_oGreen <= 189;
+                r_oBlue  <= 147;
+            end
            else begin
                 r_oRed <= 0;
                 r_oGreen <= 0;
@@ -63,6 +70,8 @@ module video_pattern #(
         end
             
     end
+
+    
     
     assign oRed = r_oRed;
     assign oGreen = r_oGreen;

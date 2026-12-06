@@ -2,7 +2,7 @@
   "schema": "xilinx.com:schema:json_instance:1.0",
   "ip_inst": {
     "xci_name": "design_1_iPushRight_0",
-    "cell_name": "iPushRight1",
+    "cell_name": "P2_iPushRight",
     "component_reference": "xilinx.com:module_ref:Debounce_Switch:1.0",
     "ip_revision": "1",
     "gen_directory": "../../../../../../lab5_assignment.gen/sources_1/bd/design_1/ip/design_1_iPushRight_0",
@@ -66,5 +66,5 @@
       }
     }
   },
-  "checksum": "3c844502"
+  "checksum": "7929c0e3"
 }

@@ -1,100 +1,103 @@
 {
    "ActiveEmotionalView":"Default View",
-   "Default View_ScaleFactor":"0.40819",
-   "Default View_TopLeft":"-897,2",
+   "Default View_ScaleFactor":"0.846676",
+   "Default View_TopLeft":"-663,4",
    "ExpandedHierarchyInLayout":"",
    "guistr":"# # String gsaved with Nlview 7.8.0 2024-04-26 e1825d835c VDI=44 GEI=38 GUI=JA:21.0
 #  -string -flagsOSRD
-preplace port DDC -pg 1 -lvl 7 -x 1890 -y 1280 -defaultsOSRD
-preplace port port-id_iRst -pg 1 -lvl 0 -x 0 -y 260 -defaultsOSRD
-preplace port port-id_oTMDS_Clk_p -pg 1 -lvl 7 -x 1890 -y 650 -defaultsOSRD
-preplace port port-id_oTMDS_Clk_n -pg 1 -lvl 7 -x 1890 -y 680 -defaultsOSRD
-preplace port port-id_iClk -pg 1 -lvl 0 -x 0 -y 660 -defaultsOSRD
-preplace port port-id_iPushUp -pg 1 -lvl 0 -x 0 -y 80 -defaultsOSRD
-preplace port port-id_iPushDown -pg 1 -lvl 0 -x 0 -y 340 -defaultsOSRD
-preplace port port-id_iPushRight -pg 1 -lvl 0 -x 0 -y 460 -defaultsOSRD
+preplace port DDC -pg 1 -lvl 7 -x 2000 -y 770 -defaultsOSRD
+preplace port port-id_iRst -pg 1 -lvl 0 -x 0 -y 1340 -defaultsOSRD
+preplace port port-id_oTMDS_Clk_p -pg 1 -lvl 7 -x 2000 -y 320 -defaultsOSRD
+preplace port port-id_oTMDS_Clk_n -pg 1 -lvl 7 -x 2000 -y 350 -defaultsOSRD
+preplace port port-id_iClk -pg 1 -lvl 0 -x 0 -y 850 -defaultsOSRD
+preplace port port-id_iPushUp -pg 1 -lvl 0 -x 0 -y 440 -defaultsOSRD
+preplace port port-id_iPushDown -pg 1 -lvl 0 -x 0 -y 80 -defaultsOSRD
+preplace port port-id_iPushRight -pg 1 -lvl 0 -x 0 -y 320 -defaultsOSRD
 preplace port port-id_iPushLeft -pg 1 -lvl 0 -x 0 -y 200 -defaultsOSRD
-preplace port port-id_iTMDS_Clk_p -pg 1 -lvl 0 -x 0 -y 1260 -defaultsOSRD
-preplace port port-id_iTMDS_Clk_n -pg 1 -lvl 0 -x 0 -y 1290 -defaultsOSRD
-preplace port port-id_oPushUpLED -pg 1 -lvl 7 -x 1890 -y 1070 -defaultsOSRD
-preplace port port-id_oPushDownLED -pg 1 -lvl 7 -x 1890 -y 1100 -defaultsOSRD
-preplace port port-id_oPushLeftLED -pg 1 -lvl 7 -x 1890 -y 1130 -defaultsOSRD
-preplace port port-id_oPushRightLED -pg 1 -lvl 7 -x 1890 -y 1160 -defaultsOSRD
-preplace portBus oTMDS_Data_p -pg 1 -lvl 7 -x 1890 -y 710 -defaultsOSRD
-preplace portBus oTMDS_Data_n -pg 1 -lvl 7 -x 1890 -y 740 -defaultsOSRD
-preplace portBus iTMDS_Data_p -pg 1 -lvl 0 -x 0 -y 1320 -defaultsOSRD
-preplace portBus iTMDS_Data_n -pg 1 -lvl 0 -x 0 -y 1350 -defaultsOSRD
-preplace portBus hdmi_rx_hpd -pg 1 -lvl 7 -x 1890 -y 1340 -defaultsOSRD
-preplace inst rgb2dvi_0 -pg 1 -lvl 6 -x 1680 -y 680 -defaultsOSRD
-preplace inst clk_wiz_0 -pg 1 -lvl 1 -x 110 -y 660 -defaultsOSRD
-preplace inst video_timings_0 -pg 1 -lvl 3 -x 650 -y 500 -defaultsOSRD
-preplace inst xlconcat_0 -pg 1 -lvl 5 -x 1320 -y 500 -defaultsOSRD
-preplace inst video_pattern_0 -pg 1 -lvl 4 -x 1000 -y 510 -defaultsOSRD
-preplace inst shapeFSM_0 -pg 1 -lvl 3 -x 650 -y 320 -defaultsOSRD
-preplace inst iPushLeft -pg 1 -lvl 2 -x 350 -y 190 -defaultsOSRD
-preplace inst iPushRight -pg 1 -lvl 2 -x 350 -y 450 -defaultsOSRD
-preplace inst iPushDown -pg 1 -lvl 2 -x 350 -y 330 -defaultsOSRD
-preplace inst iPushUp -pg 1 -lvl 2 -x 350 -y 70 -defaultsOSRD
-preplace inst iShapeSize -pg 1 -lvl 3 -x 650 -y 870 -defaultsOSRD
-preplace inst dvi2rgb_0 -pg 1 -lvl 5 -x 1320 -y 1330 -defaultsOSRD
-preplace inst video_decoder_0 -pg 1 -lvl 6 -x 1680 -y 1180 -defaultsOSRD
-preplace inst xlconstant_1 -pg 1 -lvl 6 -x 1680 -y 1340 -defaultsOSRD
-preplace inst iPushDown1 -pg 1 -lvl 2 -x 350 -y 590 -defaultsOSRD
-preplace inst iPushLeft1 -pg 1 -lvl 2 -x 350 -y 850 -defaultsOSRD
-preplace inst iPushRight1 -pg 1 -lvl 2 -x 350 -y 1000 -defaultsOSRD
-preplace inst iPushUp1 -pg 1 -lvl 2 -x 350 -y 730 -defaultsOSRD
-preplace inst shapeFSM_1 -pg 1 -lvl 3 -x 650 -y 720 -defaultsOSRD
-preplace netloc Net 1 3 1 840 330n
-preplace netloc Net1 1 3 1 850 310n
-preplace netloc TMDS_Clk_n_0_1 1 0 5 NJ 1290 NJ 1290 NJ 1290 NJ 1290 1140J
-preplace netloc TMDS_Clk_p_0_1 1 0 5 NJ 1260 NJ 1260 NJ 1260 NJ 1260 1160J
-preplace netloc TMDS_Data_n_0_1 1 0 5 NJ 1350 NJ 1350 NJ 1350 NJ 1350 1160J
-preplace netloc TMDS_Data_p_0_1 1 0 5 NJ 1320 NJ 1320 NJ 1320 NJ 1320 NJ
-preplace netloc clk_wiz_0_clk_25 1 1 5 210 520 510 600 830 730 NJ 730 NJ
-preplace netloc dvi2rgb_0_PixelClk 1 5 1 1500 1140n
-preplace netloc dvi2rgb_0_vid_pData 1 5 1 N 1220
-preplace netloc dvi2rgb_0_vid_pVDE 1 5 1 1510 1180n
-preplace netloc dvi2rgb_0_vid_pVSync 1 5 1 1520 1200n
-preplace netloc iPushDown_o_Switch 1 2 1 N 330
-preplace netloc iPushLeft_o_Switch 1 2 1 500 190n
-preplace netloc iPushRight_o_Switch 1 2 1 470 370n
-preplace netloc iPushUp_o_Switch 1 2 1 520 70n
-preplace netloc iRst_0_1 1 0 6 NJ 260 NJ 260 490 610 860 650 1150 710 1490
-preplace netloc i_Switch_0_1 1 0 2 NJ 80 NJ
-preplace netloc i_Switch_1_1 1 0 2 NJ 340 NJ
-preplace netloc i_Switch_2_1 1 0 2 NJ 460 NJ
+preplace port port-id_iTMDS_Clk_p -pg 1 -lvl 0 -x 0 -y 690 -defaultsOSRD
+preplace port port-id_iTMDS_Clk_n -pg 1 -lvl 0 -x 0 -y 720 -defaultsOSRD
+preplace port port-id_oPushUpLED -pg 1 -lvl 7 -x 2000 -y 620 -defaultsOSRD
+preplace port port-id_oPushDownLED -pg 1 -lvl 7 -x 2000 -y 650 -defaultsOSRD
+preplace port port-id_oPushLeftLED -pg 1 -lvl 7 -x 2000 -y 680 -defaultsOSRD
+preplace port port-id_oPushRightLED -pg 1 -lvl 7 -x 2000 -y 710 -defaultsOSRD
+preplace portBus oTMDS_Data_p -pg 1 -lvl 7 -x 2000 -y 380 -defaultsOSRD
+preplace portBus oTMDS_Data_n -pg 1 -lvl 7 -x 2000 -y 410 -defaultsOSRD
+preplace portBus iTMDS_Data_p -pg 1 -lvl 0 -x 0 -y 750 -defaultsOSRD
+preplace portBus iTMDS_Data_n -pg 1 -lvl 0 -x 0 -y 780 -defaultsOSRD
+preplace portBus hdmi_rx_hpd -pg 1 -lvl 7 -x 2000 -y 1020 -defaultsOSRD
+preplace inst rgb2dvi_0 -pg 1 -lvl 6 -x 1780 -y 350 -defaultsOSRD
+preplace inst clk_wiz_0 -pg 1 -lvl 1 -x 110 -y 850 -defaultsOSRD
+preplace inst video_timings_0 -pg 1 -lvl 3 -x 700 -y 470 -defaultsOSRD
+preplace inst xlconcat_0 -pg 1 -lvl 5 -x 1380 -y 270 -defaultsOSRD
+preplace inst video_pattern_0 -pg 1 -lvl 4 -x 1060 -y 290 -defaultsOSRD
+preplace inst player_1_Red -pg 1 -lvl 3 -x 700 -y 250 -defaultsOSRD
+preplace inst iPushLeft -pg 1 -lvl 2 -x 360 -y 190 -defaultsOSRD
+preplace inst iPushRight -pg 1 -lvl 2 -x 360 -y 310 -defaultsOSRD
+preplace inst iPushDown -pg 1 -lvl 2 -x 360 -y 70 -defaultsOSRD
+preplace inst iPushUp -pg 1 -lvl 2 -x 360 -y 430 -defaultsOSRD
+preplace inst iShapeSize -pg 1 -lvl 2 -x 360 -y 1160 -defaultsOSRD
+preplace inst dvi2rgb_0 -pg 1 -lvl 5 -x 1380 -y 760 -defaultsOSRD
+preplace inst video_decoder_0 -pg 1 -lvl 6 -x 1780 -y 610 -defaultsOSRD
+preplace inst xlconstant_1 -pg 1 -lvl 6 -x 1780 -y 1020 -defaultsOSRD
+preplace inst P2_iPushLeft1 -pg 1 -lvl 2 -x 360 -y 550 -defaultsOSRD
+preplace inst P2_iPushUp1 -pg 1 -lvl 2 -x 360 -y 1270 -defaultsOSRD
+preplace inst player_2_Green -pg 1 -lvl 3 -x 700 -y 1090 -defaultsOSRD
+preplace inst P2_iPushShoot -pg 1 -lvl 2 -x 360 -y 1410 -defaultsOSRD
+preplace inst P2_iPushDown -pg 1 -lvl 2 -x 360 -y 880 -defaultsOSRD
+preplace inst P2_iPushRight -pg 1 -lvl 2 -x 360 -y 1020 -defaultsOSRD
+preplace netloc Net 1 3 1 870 260n
+preplace netloc Net1 1 3 1 920 240n
+preplace netloc TMDS_Clk_n_0_1 1 0 5 NJ 720 NJ 720 NJ 720 NJ 720 1200J
+preplace netloc TMDS_Clk_p_0_1 1 0 5 NJ 690 NJ 690 NJ 690 NJ 690 1200J
+preplace netloc TMDS_Data_n_0_1 1 0 5 20J 770 NJ 770 NJ 770 NJ 770 NJ
+preplace netloc TMDS_Data_p_0_1 1 0 5 NJ 750 NJ 750 NJ 750 NJ 750 NJ
+preplace netloc clk_wiz_0_clk_25 1 1 5 220 1090 490 380 880 440 NJ 440 1560J
+preplace netloc clk_wiz_0_clk_125 1 1 5 200 620 500J 610 NJ 610 NJ 610 1570J
+preplace netloc clk_wiz_0_clk_200 1 1 4 210J 790 NJ 790 NJ 790 N
+preplace netloc dvi2rgb_0_PixelClk 1 5 1 1590 570n
+preplace netloc dvi2rgb_0_vid_pData 1 5 1 1620 650n
+preplace netloc dvi2rgb_0_vid_pVDE 1 5 1 1600 610n
+preplace netloc dvi2rgb_0_vid_pVSync 1 5 1 1610 630n
+preplace netloc iClk_1 1 0 1 NJ 850
+preplace netloc iPushDown1_o_Switch 1 2 1 500 880n
+preplace netloc iPushDown_o_Switch 1 2 1 540 70n
+preplace netloc iPushLeft1_o_Switch 1 2 1 510 550n
+preplace netloc iPushLeft_o_Switch 1 2 1 470 190n
+preplace netloc iPushRight1_o_Switch 1 2 1 470 1020n
+preplace netloc iPushRight_o_Switch 1 2 1 N 310
+preplace netloc iPushUp1_o_Switch 1 2 1 540 1080n
+preplace netloc iPushUp_o_Switch 1 2 1 500 250n
+preplace netloc iRst_0_1 1 0 6 NJ 1340 NJ 1340 530 620 890 780 1220 430 1580
+preplace netloc i_Switch_0_1 1 0 2 NJ 440 NJ
+preplace netloc i_Switch_1_1 1 0 2 NJ 80 NJ
+preplace netloc i_Switch_2_1 1 0 2 NJ 320 NJ
 preplace netloc i_Switch_3_1 1 0 2 NJ 200 NJ
-preplace netloc rgb2dvi_0_TMDS_Clk_n 1 6 1 NJ 680
-preplace netloc rgb2dvi_0_TMDS_Clk_p 1 6 1 1840J 650n
-preplace netloc rgb2dvi_0_TMDS_Data_n 1 6 1 1840J 720n
-preplace netloc rgb2dvi_0_TMDS_Data_p 1 6 1 1840J 700n
-preplace netloc video_decoder_0_oPushDown 1 1 6 220 930 460J 940 NJ 940 NJ 940 NJ 940 1840
-preplace netloc video_decoder_0_oPushLeft 1 1 6 240 920 490J 930 NJ 930 NJ 930 NJ 930 1860
-preplace netloc video_decoder_0_oPushRight 1 1 6 210 1080 NJ 1080 NJ 1080 NJ 1080 NJ 1080 1850
-preplace netloc video_decoder_0_oPushUp 1 1 6 230 1070 NJ 1070 NJ 1070 NJ 1070 NJ 1070 1870
-preplace netloc video_pattern_0_oActive 1 4 2 1160J 580 1500
-preplace netloc video_pattern_0_oBlue 1 4 1 1150 480n
-preplace netloc video_pattern_0_oGreen 1 4 1 1160 480n
-preplace netloc video_pattern_0_oRed 1 4 1 N 520
-preplace netloc video_timings_0_oCountH 1 3 1 N 470
-preplace netloc video_timings_0_oCountV 1 3 1 N 490
-preplace netloc video_timings_0_oHS 1 3 3 820 660 NJ 660 1490J
-preplace netloc video_timings_0_oVS 1 3 3 800 670 NJ 670 NJ
-preplace netloc xlconcat_0_dout 1 5 1 1520 500n
-preplace netloc xlconstant_0_dout 1 3 1 850J 590n
-preplace netloc clk_wiz_0_clk_125 1 1 5 N 660 480J 590 780J 740 NJ 740 1480J
-preplace netloc xlconstant_1_dout 1 6 1 NJ 1340
-preplace netloc iPushLeft1_o_Switch 1 2 1 460 750n
-preplace netloc iPushRight1_o_Switch 1 2 1 520 770n
-preplace netloc iPushUp1_o_Switch 1 2 1 460 710n
-preplace netloc iPushDown1_o_Switch 1 2 1 470 590n
-preplace netloc shapeFSM_1_oShapeX 1 3 1 810 550n
-preplace netloc shapeFSM_1_oShapeY 1 3 1 790 570n
-preplace netloc clk_wiz_0_clk_200 1 1 4 200 1360 NJ 1360 NJ 1360 NJ
-preplace netloc iClk_1 1 0 1 NJ 660
-preplace netloc dvi2rgb_0_DDC 1 5 2 NJ 1280 NJ
-levelinfo -pg 1 0 110 350 650 1000 1320 1680 1890
-pagesize -pg 1 -db -bbox -sgen -170 0 2070 1520
+preplace netloc rgb2dvi_0_TMDS_Clk_n 1 6 1 NJ 350
+preplace netloc rgb2dvi_0_TMDS_Clk_p 1 6 1 1980J 320n
+preplace netloc rgb2dvi_0_TMDS_Data_n 1 6 1 1980J 390n
+preplace netloc rgb2dvi_0_TMDS_Data_p 1 6 1 1980J 370n
+preplace netloc shapeFSM_1_oShapeX 1 3 1 900 330n
+preplace netloc shapeFSM_1_oShapeY 1 3 1 920 350n
+preplace netloc video_decoder_0_oPushDown 1 1 6 240 800 NJ 800 NJ 800 1210J 890 NJ 890 1970
+preplace netloc video_decoder_0_oPushLeft 1 1 6 250 630 NJ 630 NJ 630 NJ 630 1540J 760 1960
+preplace netloc video_decoder_0_oPushRight 1 1 6 250 810 NJ 810 NJ 810 1200J 900 NJ 900 1950
+preplace netloc video_decoder_0_oPushUp 1 1 6 230 950 NJ 950 NJ 950 NJ 950 NJ 950 1980
+preplace netloc video_pattern_0_oActive 1 4 2 1220 360 NJ
+preplace netloc video_pattern_0_oBlue 1 4 1 1220 260n
+preplace netloc video_pattern_0_oGreen 1 4 1 1200 250n
+preplace netloc video_pattern_0_oRed 1 4 1 1220 290n
+preplace netloc video_timings_0_oCountH 1 3 1 850 250n
+preplace netloc video_timings_0_oCountV 1 3 1 860 270n
+preplace netloc video_timings_0_oHS 1 3 3 NJ 480 NJ 480 1550
+preplace netloc video_timings_0_oVS 1 3 3 910 430 1200J 350 1540J
+preplace netloc xlconcat_0_dout 1 5 1 1540 270n
+preplace netloc xlconstant_0_dout 1 2 2 520 370 N
+preplace netloc xlconstant_1_dout 1 6 1 NJ 1020
+preplace netloc video_decoder_0_oP2Shoot 1 1 6 250 1100 480J 960 NJ 960 NJ 960 NJ 960 1940
+preplace netloc P2_iPushShoot_o_Switch 1 2 1 550 1160n
+preplace netloc dvi2rgb_0_DDC 1 5 2 NJ 770 NJ
+levelinfo -pg 1 0 110 360 700 1060 1380 1780 2000
+pagesize -pg 1 -db -bbox -sgen -170 0 2180 1480
 "
 }
 {
