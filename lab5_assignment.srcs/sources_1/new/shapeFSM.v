@@ -23,6 +23,13 @@ module shapeFSM #(
   localparam [9:0] increase = 1;
   
   reg[2:0] rFSM_current, wFSM_next;
+  wire wPushUp, wPushDown, wPushLeft, wPushRight, wPushShoot;
+
+  Debounce_Switch deb_up    (.i_Clk(iClk), .i_Switch(iPushUp),    .o_Switch(wPushUp));
+  Debounce_Switch deb_down  (.i_Clk(iClk), .i_Switch(iPushDown),  .o_Switch(wPushDown));
+  Debounce_Switch deb_left  (.i_Clk(iClk), .i_Switch(iPushLeft),  .o_Switch(wPushLeft));
+  Debounce_Switch deb_right (.i_Clk(iClk), .i_Switch(iPushRight), .o_Switch(wPushRight));
+  Debounce_Switch deb_shoot (.i_Clk(iClk), .i_Switch(iPushShoot), .o_Switch(wPushShoot));
   
 
   always @(posedge iClk)
@@ -53,22 +60,22 @@ module shapeFSM #(
                   end
                   
                   
-      sPushUp:    if (iPushUp == 1)
+      sPushUp:    if (wPushUp == 1)
                     wFSM_next <= sPushUp;
                   else
                     wFSM_next <= sIdle;
                     
-      sPushDown:  if (iPushDown == 1)
+      sPushDown:  if (wPushDown == 1)
                     wFSM_next <= sPushDown;
                   else
                     wFSM_next <= sIdle;
                     
-      sPushLeft:  if (iPushLeft == 1)
+      sPushLeft:  if (wPushLeft == 1)
                     wFSM_next <= sPushLeft;
                   else
                     wFSM_next <= sIdle;
                     
-      sPushRight: if (iPushRight == 1)
+      sPushRight: if (wPushRight == 1)
                     wFSM_next <= sPushRight;
                   else
                     wFSM_next <= sIdle;

@@ -7,8 +7,7 @@
       "name": "design_1",
       "rev_ctrl_bd_flag": "RevCtrlBdOff",
       "synth_flow_mode": "Hierarchical",
-      "tool_version": "2025.2.1",
-      "validated": "true"
+      "tool_version": "2025.2.1"
     },
     "design_tree": {
       "rgb2dvi_0": "",
@@ -17,21 +16,11 @@
       "xlconcat_0": "",
       "video_pattern_0": "",
       "player_1_Blue": "",
-      "P1_iPushLeft": "",
-      "P1_iPushRight": "",
-      "P1_iPushDown": "",
-      "P1_iPushUp": "",
       "iShapeSize": "",
       "dvi2rgb_0": "",
       "video_decoder_0": "",
       "xlconstant_1": "",
-      "P2_iPushDown": "",
-      "P2_iPushLeft": "",
-      "P2_iPushRight": "",
-      "P2_iPushUp": "",
-      "player_2_Green": "",
-      "P2_iPushShoot": "",
-      "P1_iPushShoot": ""
+      "player_2_Green": ""
     },
     "interface_ports": {
       "DDC": {
@@ -78,47 +67,11 @@
       },
       "oTMDS_Clk_p": {
         "type": "clk",
-        "direction": "O",
-        "parameters": {
-          "FREQ_HZ": {
-            "value": "100000000",
-            "value_src": "default"
-          },
-          "FREQ_TOLERANCE_HZ": {
-            "value": "0",
-            "value_src": "default"
-          },
-          "INSERT_VIP": {
-            "value": "0",
-            "value_src": "default"
-          },
-          "PHASE": {
-            "value": "0.0",
-            "value_src": "default"
-          }
-        }
+        "direction": "O"
       },
       "oTMDS_Clk_n": {
         "type": "clk",
-        "direction": "O",
-        "parameters": {
-          "FREQ_HZ": {
-            "value": "100000000",
-            "value_src": "default"
-          },
-          "FREQ_TOLERANCE_HZ": {
-            "value": "0",
-            "value_src": "default"
-          },
-          "INSERT_VIP": {
-            "value": "0",
-            "value_src": "default"
-          },
-          "PHASE": {
-            "value": "0.0",
-            "value_src": "default"
-          }
-        }
+        "direction": "O"
       },
       "oTMDS_Data_p": {
         "direction": "O",
@@ -134,24 +87,8 @@
         "type": "clk",
         "direction": "I",
         "parameters": {
-          "CLK_DOMAIN": {
-            "value": "design_1_iClk",
-            "value_src": "default"
-          },
           "FREQ_HZ": {
             "value": "125000000"
-          },
-          "FREQ_TOLERANCE_HZ": {
-            "value": "0",
-            "value_src": "default"
-          },
-          "INSERT_VIP": {
-            "value": "0",
-            "value_src": "default"
-          },
-          "PHASE": {
-            "value": "0.0",
-            "value_src": "default"
           }
         }
       },
@@ -169,55 +106,11 @@
       },
       "iTMDS_Clk_p": {
         "type": "clk",
-        "direction": "I",
-        "parameters": {
-          "CLK_DOMAIN": {
-            "value": "design_1_TMDS_Clk_p_0",
-            "value_src": "default"
-          },
-          "FREQ_HZ": {
-            "value": "100000000",
-            "value_src": "default"
-          },
-          "FREQ_TOLERANCE_HZ": {
-            "value": "0",
-            "value_src": "default"
-          },
-          "INSERT_VIP": {
-            "value": "0",
-            "value_src": "default"
-          },
-          "PHASE": {
-            "value": "0.0",
-            "value_src": "default"
-          }
-        }
+        "direction": "I"
       },
       "iTMDS_Clk_n": {
         "type": "clk",
-        "direction": "I",
-        "parameters": {
-          "CLK_DOMAIN": {
-            "value": "design_1_TMDS_Clk_n_0",
-            "value_src": "default"
-          },
-          "FREQ_HZ": {
-            "value": "100000000",
-            "value_src": "default"
-          },
-          "FREQ_TOLERANCE_HZ": {
-            "value": "0",
-            "value_src": "default"
-          },
-          "INSERT_VIP": {
-            "value": "0",
-            "value_src": "default"
-          },
-          "PHASE": {
-            "value": "0.0",
-            "value_src": "default"
-          }
-        }
+        "direction": "I"
       },
       "iTMDS_Data_p": {
         "direction": "I",
@@ -550,21 +443,7 @@
         },
         "ports": {
           "iClk": {
-            "direction": "I",
-            "parameters": {
-              "FREQ_HZ": {
-                "value": "25000000",
-                "value_src": "ip_prop"
-              },
-              "PHASE": {
-                "value": "0.0",
-                "value_src": "ip_prop"
-              },
-              "CLK_DOMAIN": {
-                "value": "/clk_wiz_0_clk_out1",
-                "value_src": "ip_prop"
-              }
-            }
+            "direction": "I"
           },
           "iRst": {
             "direction": "I"
@@ -613,162 +492,6 @@
             "direction": "O",
             "left": "9",
             "right": "0"
-          }
-        }
-      },
-      "P1_iPushLeft": {
-        "vlnv": "xilinx.com:module_ref:Debounce_Switch:1.0",
-        "ip_revision": "1",
-        "xci_name": "design_1_Debounce_Switch_0_0",
-        "xci_path": "ip\\design_1_Debounce_Switch_0_0\\design_1_Debounce_Switch_0_0.xci",
-        "inst_hier_path": "P1_iPushLeft",
-        "has_run_ip_tcl": "true",
-        "reference_info": {
-          "ref_type": "hdl",
-          "ref_name": "Debounce_Switch",
-          "boundary_crc": "0x0"
-        },
-        "ports": {
-          "i_Clk": {
-            "type": "clk",
-            "direction": "I",
-            "parameters": {
-              "FREQ_HZ": {
-                "value": "25000000",
-                "value_src": "ip_prop"
-              },
-              "PHASE": {
-                "value": "0.0",
-                "value_src": "ip_prop"
-              },
-              "CLK_DOMAIN": {
-                "value": "/clk_wiz_0_clk_out1",
-                "value_src": "ip_prop"
-              }
-            }
-          },
-          "i_Switch": {
-            "direction": "I"
-          },
-          "o_Switch": {
-            "direction": "O"
-          }
-        }
-      },
-      "P1_iPushRight": {
-        "vlnv": "xilinx.com:module_ref:Debounce_Switch:1.0",
-        "ip_revision": "1",
-        "xci_name": "design_1_Debounce_Switch_1_0",
-        "xci_path": "ip\\design_1_Debounce_Switch_1_0\\design_1_Debounce_Switch_1_0.xci",
-        "inst_hier_path": "P1_iPushRight",
-        "has_run_ip_tcl": "true",
-        "reference_info": {
-          "ref_type": "hdl",
-          "ref_name": "Debounce_Switch",
-          "boundary_crc": "0x0"
-        },
-        "ports": {
-          "i_Clk": {
-            "type": "clk",
-            "direction": "I",
-            "parameters": {
-              "FREQ_HZ": {
-                "value": "25000000",
-                "value_src": "ip_prop"
-              },
-              "PHASE": {
-                "value": "0.0",
-                "value_src": "ip_prop"
-              },
-              "CLK_DOMAIN": {
-                "value": "/clk_wiz_0_clk_out1",
-                "value_src": "ip_prop"
-              }
-            }
-          },
-          "i_Switch": {
-            "direction": "I"
-          },
-          "o_Switch": {
-            "direction": "O"
-          }
-        }
-      },
-      "P1_iPushDown": {
-        "vlnv": "xilinx.com:module_ref:Debounce_Switch:1.0",
-        "ip_revision": "1",
-        "xci_name": "design_1_Debounce_Switch_1_1",
-        "xci_path": "ip\\design_1_Debounce_Switch_1_1\\design_1_Debounce_Switch_1_1.xci",
-        "inst_hier_path": "P1_iPushDown",
-        "has_run_ip_tcl": "true",
-        "reference_info": {
-          "ref_type": "hdl",
-          "ref_name": "Debounce_Switch",
-          "boundary_crc": "0x0"
-        },
-        "ports": {
-          "i_Clk": {
-            "type": "clk",
-            "direction": "I",
-            "parameters": {
-              "FREQ_HZ": {
-                "value": "25000000",
-                "value_src": "ip_prop"
-              },
-              "PHASE": {
-                "value": "0.0",
-                "value_src": "ip_prop"
-              },
-              "CLK_DOMAIN": {
-                "value": "/clk_wiz_0_clk_out1",
-                "value_src": "ip_prop"
-              }
-            }
-          },
-          "i_Switch": {
-            "direction": "I"
-          },
-          "o_Switch": {
-            "direction": "O"
-          }
-        }
-      },
-      "P1_iPushUp": {
-        "vlnv": "xilinx.com:module_ref:Debounce_Switch:1.0",
-        "ip_revision": "1",
-        "xci_name": "design_1_Debounce_Switch_2_0",
-        "xci_path": "ip\\design_1_Debounce_Switch_2_0\\design_1_Debounce_Switch_2_0.xci",
-        "inst_hier_path": "P1_iPushUp",
-        "has_run_ip_tcl": "true",
-        "reference_info": {
-          "ref_type": "hdl",
-          "ref_name": "Debounce_Switch",
-          "boundary_crc": "0x0"
-        },
-        "ports": {
-          "i_Clk": {
-            "type": "clk",
-            "direction": "I",
-            "parameters": {
-              "FREQ_HZ": {
-                "value": "25000000",
-                "value_src": "ip_prop"
-              },
-              "PHASE": {
-                "value": "0.0",
-                "value_src": "ip_prop"
-              },
-              "CLK_DOMAIN": {
-                "value": "/clk_wiz_0_clk_out1",
-                "value_src": "ip_prop"
-              }
-            }
-          },
-          "i_Switch": {
-            "direction": "I"
-          },
-          "o_Switch": {
-            "direction": "O"
           }
         }
       },
@@ -897,162 +620,6 @@
         "inst_hier_path": "xlconstant_1",
         "has_run_ip_tcl": "true"
       },
-      "P2_iPushDown": {
-        "vlnv": "xilinx.com:module_ref:Debounce_Switch:1.0",
-        "ip_revision": "1",
-        "xci_name": "design_1_iPushDown_0",
-        "xci_path": "ip\\design_1_iPushDown_0\\design_1_iPushDown_0.xci",
-        "inst_hier_path": "P2_iPushDown",
-        "has_run_ip_tcl": "true",
-        "reference_info": {
-          "ref_type": "hdl",
-          "ref_name": "Debounce_Switch",
-          "boundary_crc": "0x0"
-        },
-        "ports": {
-          "i_Clk": {
-            "type": "clk",
-            "direction": "I",
-            "parameters": {
-              "FREQ_HZ": {
-                "value": "25000000",
-                "value_src": "ip_prop"
-              },
-              "PHASE": {
-                "value": "0.0",
-                "value_src": "ip_prop"
-              },
-              "CLK_DOMAIN": {
-                "value": "/clk_wiz_0_clk_out1",
-                "value_src": "ip_prop"
-              }
-            }
-          },
-          "i_Switch": {
-            "direction": "I"
-          },
-          "o_Switch": {
-            "direction": "O"
-          }
-        }
-      },
-      "P2_iPushLeft": {
-        "vlnv": "xilinx.com:module_ref:Debounce_Switch:1.0",
-        "ip_revision": "1",
-        "xci_name": "design_1_iPushLeft_0",
-        "xci_path": "ip\\design_1_iPushLeft_0\\design_1_iPushLeft_0.xci",
-        "inst_hier_path": "P2_iPushLeft",
-        "has_run_ip_tcl": "true",
-        "reference_info": {
-          "ref_type": "hdl",
-          "ref_name": "Debounce_Switch",
-          "boundary_crc": "0x0"
-        },
-        "ports": {
-          "i_Clk": {
-            "type": "clk",
-            "direction": "I",
-            "parameters": {
-              "FREQ_HZ": {
-                "value": "25000000",
-                "value_src": "ip_prop"
-              },
-              "PHASE": {
-                "value": "0.0",
-                "value_src": "ip_prop"
-              },
-              "CLK_DOMAIN": {
-                "value": "/clk_wiz_0_clk_out1",
-                "value_src": "ip_prop"
-              }
-            }
-          },
-          "i_Switch": {
-            "direction": "I"
-          },
-          "o_Switch": {
-            "direction": "O"
-          }
-        }
-      },
-      "P2_iPushRight": {
-        "vlnv": "xilinx.com:module_ref:Debounce_Switch:1.0",
-        "ip_revision": "1",
-        "xci_name": "design_1_iPushRight_0",
-        "xci_path": "ip\\design_1_iPushRight_0\\design_1_iPushRight_0.xci",
-        "inst_hier_path": "P2_iPushRight",
-        "has_run_ip_tcl": "true",
-        "reference_info": {
-          "ref_type": "hdl",
-          "ref_name": "Debounce_Switch",
-          "boundary_crc": "0x0"
-        },
-        "ports": {
-          "i_Clk": {
-            "type": "clk",
-            "direction": "I",
-            "parameters": {
-              "FREQ_HZ": {
-                "value": "25000000",
-                "value_src": "ip_prop"
-              },
-              "PHASE": {
-                "value": "0.0",
-                "value_src": "ip_prop"
-              },
-              "CLK_DOMAIN": {
-                "value": "/clk_wiz_0_clk_out1",
-                "value_src": "ip_prop"
-              }
-            }
-          },
-          "i_Switch": {
-            "direction": "I"
-          },
-          "o_Switch": {
-            "direction": "O"
-          }
-        }
-      },
-      "P2_iPushUp": {
-        "vlnv": "xilinx.com:module_ref:Debounce_Switch:1.0",
-        "ip_revision": "1",
-        "xci_name": "design_1_iPushUp_0",
-        "xci_path": "ip\\design_1_iPushUp_0\\design_1_iPushUp_0.xci",
-        "inst_hier_path": "P2_iPushUp",
-        "has_run_ip_tcl": "true",
-        "reference_info": {
-          "ref_type": "hdl",
-          "ref_name": "Debounce_Switch",
-          "boundary_crc": "0x0"
-        },
-        "ports": {
-          "i_Clk": {
-            "type": "clk",
-            "direction": "I",
-            "parameters": {
-              "FREQ_HZ": {
-                "value": "25000000",
-                "value_src": "ip_prop"
-              },
-              "PHASE": {
-                "value": "0.0",
-                "value_src": "ip_prop"
-              },
-              "CLK_DOMAIN": {
-                "value": "/clk_wiz_0_clk_out1",
-                "value_src": "ip_prop"
-              }
-            }
-          },
-          "i_Switch": {
-            "direction": "I"
-          },
-          "o_Switch": {
-            "direction": "O"
-          }
-        }
-      },
       "player_2_Green": {
         "vlnv": "xilinx.com:module_ref:shapeFSM:1.0",
         "ip_revision": "1",
@@ -1067,21 +634,7 @@
         },
         "ports": {
           "iClk": {
-            "direction": "I",
-            "parameters": {
-              "FREQ_HZ": {
-                "value": "25000000",
-                "value_src": "ip_prop"
-              },
-              "PHASE": {
-                "value": "0.0",
-                "value_src": "ip_prop"
-              },
-              "CLK_DOMAIN": {
-                "value": "/clk_wiz_0_clk_out1",
-                "value_src": "ip_prop"
-              }
-            }
+            "direction": "I"
           },
           "iRst": {
             "direction": "I"
@@ -1132,84 +685,6 @@
             "right": "0"
           }
         }
-      },
-      "P2_iPushShoot": {
-        "vlnv": "xilinx.com:module_ref:Debounce_Switch:1.0",
-        "ip_revision": "1",
-        "xci_name": "design_1_P2_iPushDown1_0",
-        "xci_path": "ip\\design_1_P2_iPushDown1_0\\design_1_P2_iPushDown1_0.xci",
-        "inst_hier_path": "P2_iPushShoot",
-        "has_run_ip_tcl": "true",
-        "reference_info": {
-          "ref_type": "hdl",
-          "ref_name": "Debounce_Switch",
-          "boundary_crc": "0x0"
-        },
-        "ports": {
-          "i_Clk": {
-            "type": "clk",
-            "direction": "I",
-            "parameters": {
-              "FREQ_HZ": {
-                "value": "25000000",
-                "value_src": "ip_prop"
-              },
-              "PHASE": {
-                "value": "0.0",
-                "value_src": "ip_prop"
-              },
-              "CLK_DOMAIN": {
-                "value": "/clk_wiz_0_clk_out1",
-                "value_src": "ip_prop"
-              }
-            }
-          },
-          "i_Switch": {
-            "direction": "I"
-          },
-          "o_Switch": {
-            "direction": "O"
-          }
-        }
-      },
-      "P1_iPushShoot": {
-        "vlnv": "xilinx.com:module_ref:Debounce_Switch:1.0",
-        "ip_revision": "1",
-        "xci_name": "design_1_iPushUp_1",
-        "xci_path": "ip\\design_1_iPushUp_1\\design_1_iPushUp_1.xci",
-        "inst_hier_path": "P1_iPushShoot",
-        "has_run_ip_tcl": "true",
-        "reference_info": {
-          "ref_type": "hdl",
-          "ref_name": "Debounce_Switch",
-          "boundary_crc": "0x0"
-        },
-        "ports": {
-          "i_Clk": {
-            "type": "clk",
-            "direction": "I",
-            "parameters": {
-              "FREQ_HZ": {
-                "value": "25000000",
-                "value_src": "ip_prop"
-              },
-              "PHASE": {
-                "value": "0.0",
-                "value_src": "ip_prop"
-              },
-              "CLK_DOMAIN": {
-                "value": "/clk_wiz_0_clk_out1",
-                "value_src": "ip_prop"
-              }
-            }
-          },
-          "i_Switch": {
-            "direction": "I"
-          },
-          "o_Switch": {
-            "direction": "O"
-          }
-        }
       }
     },
     "interface_nets": {
@@ -1231,18 +706,6 @@
         "ports": [
           "player_1_Blue/oShapeX",
           "video_pattern_0/iShape1X"
-        ]
-      },
-      "P1_iPushShoot_o_Switch": {
-        "ports": [
-          "P1_iPushShoot/o_Switch",
-          "player_1_Blue/iPushShoot"
-        ]
-      },
-      "P2_iPushShoot_o_Switch": {
-        "ports": [
-          "P2_iPushShoot/o_Switch",
-          "player_2_Green/iPushShoot"
         ]
       },
       "TMDS_Clk_n_0_1": {
@@ -1274,19 +737,9 @@
           "clk_wiz_0/clk_25",
           "rgb2dvi_0/PixelClk",
           "video_timings_0/iClk",
-          "P1_iPushRight/i_Clk",
-          "P1_iPushLeft/i_Clk",
-          "P1_iPushDown/i_Clk",
-          "P1_iPushUp/i_Clk",
-          "P2_iPushRight/i_Clk",
-          "P2_iPushDown/i_Clk",
-          "P2_iPushLeft/i_Clk",
-          "P2_iPushUp/i_Clk",
-          "P2_iPushShoot/i_Clk",
           "video_pattern_0/iClk",
           "player_1_Blue/iClk",
-          "player_2_Green/iClk",
-          "P1_iPushShoot/i_Clk"
+          "player_2_Green/iClk"
         ]
       },
       "clk_wiz_0_clk_125": {
@@ -1331,51 +784,27 @@
           "clk_wiz_0/clk_in1"
         ]
       },
-      "iPushDown1_o_Switch": {
+      "iPushDown_1": {
         "ports": [
-          "P2_iPushDown/o_Switch",
-          "player_2_Green/iPushDown"
-        ]
-      },
-      "iPushDown_o_Switch": {
-        "ports": [
-          "P1_iPushDown/o_Switch",
+          "iPushDown",
           "player_1_Blue/iPushDown"
         ]
       },
-      "iPushLeft1_o_Switch": {
+      "iPushLeft_1": {
         "ports": [
-          "P2_iPushLeft/o_Switch",
-          "player_2_Green/iPushLeft"
-        ]
-      },
-      "iPushLeft_o_Switch": {
-        "ports": [
-          "P1_iPushLeft/o_Switch",
+          "iPushLeft",
           "player_1_Blue/iPushLeft"
         ]
       },
-      "iPushRight1_o_Switch": {
+      "iPushRight_1": {
         "ports": [
-          "P2_iPushRight/o_Switch",
-          "player_2_Green/iPushRight"
-        ]
-      },
-      "iPushRight_o_Switch": {
-        "ports": [
-          "P1_iPushRight/o_Switch",
+          "iPushRight",
           "player_1_Blue/iPushRight"
         ]
       },
-      "iPushUp1_o_Switch": {
+      "iPushUp_1": {
         "ports": [
-          "P2_iPushUp/o_Switch",
-          "player_2_Green/iPushUp"
-        ]
-      },
-      "iPushUp_o_Switch": {
-        "ports": [
-          "P1_iPushUp/o_Switch",
+          "iPushUp",
           "player_1_Blue/iPushUp"
         ]
       },
@@ -1389,30 +818,6 @@
           "video_decoder_0/iRst",
           "player_1_Blue/iRst",
           "player_2_Green/iRst"
-        ]
-      },
-      "i_Switch_0_1": {
-        "ports": [
-          "iPushUp",
-          "P1_iPushUp/i_Switch"
-        ]
-      },
-      "i_Switch_1_1": {
-        "ports": [
-          "iPushDown",
-          "P1_iPushDown/i_Switch"
-        ]
-      },
-      "i_Switch_2_1": {
-        "ports": [
-          "iPushRight",
-          "P1_iPushRight/i_Switch"
-        ]
-      },
-      "i_Switch_3_1": {
-        "ports": [
-          "iPushLeft",
-          "P1_iPushLeft/i_Switch"
         ]
       },
       "player_1_Blue_oTurretX": {
@@ -1478,41 +883,41 @@
       "video_decoder_0_oP1Shoot": {
         "ports": [
           "video_decoder_0/oP1Shoot",
-          "P1_iPushShoot/i_Switch"
+          "player_1_Blue/iPushShoot"
         ]
       },
       "video_decoder_0_oP2Shoot": {
         "ports": [
           "video_decoder_0/oP2Shoot",
-          "P2_iPushShoot/i_Switch"
+          "player_2_Green/iPushShoot"
         ]
       },
       "video_decoder_0_oPushDown": {
         "ports": [
           "video_decoder_0/oP2Down",
           "oPushDownLED",
-          "P2_iPushDown/i_Switch"
+          "player_2_Green/iPushDown"
         ]
       },
       "video_decoder_0_oPushLeft": {
         "ports": [
           "video_decoder_0/oP2Left",
           "oPushLeftLED",
-          "P2_iPushLeft/i_Switch"
+          "player_2_Green/iPushLeft"
         ]
       },
       "video_decoder_0_oPushRight": {
         "ports": [
           "video_decoder_0/oP2Right",
           "oPushRightLED",
-          "P2_iPushRight/i_Switch"
+          "player_2_Green/iPushRight"
         ]
       },
       "video_decoder_0_oPushUp": {
         "ports": [
           "video_decoder_0/oP2Up",
           "oPushUpLED",
-          "P2_iPushUp/i_Switch"
+          "player_2_Green/iPushUp"
         ]
       },
       "video_pattern_0_oActive": {
