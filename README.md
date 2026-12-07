@@ -1,3 +1,5 @@
+# See below some sources i used:
+
 Explaning the dvi to rgb module (source: https://github.com/Digilent/vivado-library/blob/master/ip/dvi2rgb/docs/dvi2rgb.pdf )
 
 ![](C:/Users/T-07-DV/AppData/Roaming/marktext/images/2026-12-01-20-30-45-image.png)
@@ -18,9 +20,7 @@ DDC => digital data channel
 
 - SDA = display data channel signal
 
-why 2 clk_wiz
 
-- because error when with one
 
 syntax of constraint file DDC 
 
