@@ -2,7 +2,7 @@
 
 Explaning the dvi to rgb module (source: https://github.com/Digilent/vivado-library/blob/master/ip/dvi2rgb/docs/dvi2rgb.pdf )
 
-![](C:/Users/T-07-DV/AppData/Roaming/marktext/images/2026-12-01-20-30-45-image.png)
+![](C:\Users\T-07-DV\Documents\digitale_ontwerpprincipes_labos\lab5_final_project\lab5_assignment\2026-12-01-20-30-45-image.png)
 
 explanation:
 
@@ -24,6 +24,6 @@ DDC => digital data channel
 
 syntax of constraint file DDC 
 
-![](C:/Users/T-07-DV/AppData/Roaming/marktext/images/2026-12-01-22-18-13-image.png)
+![](C:\Users\T-07-DV\Documents\digitale_ontwerpprincipes_labos\lab5_final_project\lab5_assignment\2026-12-01-22-18-13-image.png)
 
 **`hdmi_rx_hpd`** ==> annnouncing presence display to computer
