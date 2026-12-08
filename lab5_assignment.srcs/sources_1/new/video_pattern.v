@@ -18,8 +18,8 @@ module video_pattern #(
     input wire iClk, iRst,
     input wire [H_bits-1:0] oCountH,
     input wire [V_bits-1:0] oCountV,
-    input wire [9:0] iShape1X, iShape1Y, iTurret1X, iTurret1Y,
-    input wire [9:0] iShape2X, iShape2Y, iTurret2X, iTurret2Y,
+    input wire [9:0] iShape1X, iShape1Y, iTurret1X, iTurret1Y, iBullet1X, iBullet1Y,
+    input wire [9:0] iShape2X, iShape2Y, iTurret2X, iTurret2Y, iBullet2X, iBullet2Y,
     input wire [5:0] iShapeSize,
     output wire [7:0] oBlue,
     output wire [7:0] oGreen,
@@ -60,6 +60,19 @@ module video_pattern #(
                 r_oGreen <= 255;
                 r_oBlue  <= 150;
             end
+            else if ((oCountH >= iBullet1X && oCountH < iBullet1X + 2) &&
+                     (oCountV >= iBullet1Y && oCountV < iBullet1Y + 2)) begin
+                r_oRed   <= 255;
+                r_oGreen <= 0;
+                r_oBlue  <= 0;
+            end
+            else if ((oCountH >= iBullet2X && oCountH < iBullet2X + 2) &&
+                     (oCountV >= iBullet2Y && oCountV < iBullet2Y + 2)) begin
+                r_oRed   <= 255;
+                r_oGreen <= 0;
+                r_oBlue  <= 0;
+            end
+            
             else if (oCountV >= rGroundY) begin // ground
                 r_oRed   <= 203;
                 r_oGreen <= 189;

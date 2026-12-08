@@ -70,10 +70,14 @@
         "iShape1Y": [ { "direction": "in", "size_left": "9", "size_right": "0" } ],
         "iTurret1X": [ { "direction": "in", "size_left": "9", "size_right": "0" } ],
         "iTurret1Y": [ { "direction": "in", "size_left": "9", "size_right": "0" } ],
+        "iBullet1X": [ { "direction": "in", "size_left": "9", "size_right": "0" } ],
+        "iBullet1Y": [ { "direction": "in", "size_left": "9", "size_right": "0" } ],
         "iShape2X": [ { "direction": "in", "size_left": "9", "size_right": "0" } ],
         "iShape2Y": [ { "direction": "in", "size_left": "9", "size_right": "0" } ],
         "iTurret2X": [ { "direction": "in", "size_left": "9", "size_right": "0" } ],
         "iTurret2Y": [ { "direction": "in", "size_left": "9", "size_right": "0" } ],
+        "iBullet2X": [ { "direction": "in", "size_left": "9", "size_right": "0" } ],
+        "iBullet2Y": [ { "direction": "in", "size_left": "9", "size_right": "0" } ],
         "iShapeSize": [ { "direction": "in", "size_left": "5", "size_right": "0" } ],
         "oBlue": [ { "direction": "out", "size_left": "7", "size_right": "0" } ],
         "oGreen": [ { "direction": "out", "size_left": "7", "size_right": "0" } ],
@@ -82,5 +86,5 @@
       }
     }
   },
-  "checksum": "331bd97c"
+  "checksum": "64f49f3d"
 }

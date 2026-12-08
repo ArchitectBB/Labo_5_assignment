@@ -481,6 +481,16 @@
             "left": "9",
             "right": "0"
           },
+          "iBullet1X": {
+            "direction": "I",
+            "left": "9",
+            "right": "0"
+          },
+          "iBullet1Y": {
+            "direction": "I",
+            "left": "9",
+            "right": "0"
+          },
           "iShape2X": {
             "direction": "I",
             "left": "9",
@@ -497,6 +507,16 @@
             "right": "0"
           },
           "iTurret2Y": {
+            "direction": "I",
+            "left": "9",
+            "right": "0"
+          },
+          "iBullet2X": {
+            "direction": "I",
+            "left": "9",
+            "right": "0"
+          },
+          "iBullet2Y": {
             "direction": "I",
             "left": "9",
             "right": "0"
@@ -600,6 +620,16 @@
             "right": "0"
           },
           "oTurretY": {
+            "direction": "O",
+            "left": "9",
+            "right": "0"
+          },
+          "oBulletX": {
+            "direction": "O",
+            "left": "9",
+            "right": "0"
+          },
+          "oBulletY": {
             "direction": "O",
             "left": "9",
             "right": "0"
@@ -808,6 +838,16 @@
             "direction": "O",
             "left": "9",
             "right": "0"
+          },
+          "oBulletX": {
+            "direction": "O",
+            "left": "9",
+            "right": "0"
+          },
+          "oBulletY": {
+            "direction": "O",
+            "left": "9",
+            "right": "0"
           }
         }
       }
@@ -939,10 +979,22 @@
           "video_timings_0/iRst",
           "rgb2dvi_0/aRst",
           "dvi2rgb_0/aRst",
-          "video_pattern_0/iRst",
           "video_decoder_0/iRst",
+          "video_pattern_0/iRst",
           "player_1_Blue/iRst",
           "player_2_Green/iRst"
+        ]
+      },
+      "player_1_Blue_oBulletX": {
+        "ports": [
+          "player_1_Blue/oBulletX",
+          "video_pattern_0/iBullet1X"
+        ]
+      },
+      "player_1_Blue_oBulletY": {
+        "ports": [
+          "player_1_Blue/oBulletY",
+          "video_pattern_0/iBullet1Y"
         ]
       },
       "player_1_Blue_oTurretX": {
@@ -955,6 +1007,18 @@
         "ports": [
           "player_1_Blue/oTurretY",
           "video_pattern_0/iTurret1Y"
+        ]
+      },
+      "player_2_Green_oBulletX": {
+        "ports": [
+          "player_2_Green/oBulletX",
+          "video_pattern_0/iBullet2X"
+        ]
+      },
+      "player_2_Green_oBulletY": {
+        "ports": [
+          "player_2_Green/oBulletY",
+          "video_pattern_0/iBullet2Y"
         ]
       },
       "player_2_Green_oTurretX": {

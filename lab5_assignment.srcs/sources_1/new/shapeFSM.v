@@ -2,7 +2,10 @@
 
 module shapeFSM #(
     parameter CLK_FREQ = 25_000_000,
-    parameter start_x = 290
+    parameter start_x = 290,
+    parameter bullet_gravity = 0.25,
+    parameter bullet_power = 10
+    
     )
     (
     input  wire iClk, iRst, 
@@ -26,9 +29,7 @@ module shapeFSM #(
   
     reg[2:0] rFSM_current, wFSM_next;
     wire wPushUp, wPushDown, wPushLeft, wPushRight, wPushShoot;
-    // example value tan 65,535 
-    reg signed [17:0] tan_lut [0:180];
-    initial $readmemh("tan_lut.mem", tan_lut);
+
 
     Debounce_Switch deb_up    (.i_Clk(iClk), .i_Switch(iPushUp),    .o_Switch(wPushUp));
     Debounce_Switch deb_down  (.i_Clk(iClk), .i_Switch(iPushDown),  .o_Switch(wPushDown));
@@ -50,64 +51,64 @@ module shapeFSM #(
   begin
     case (rFSM_current)
     
-      sInit:    wFSM_next <= sIdle;
+      sInit:    wFSM_next = sIdle;
       sIdle:      begin
                     if (wPushUp == 1)
-                        wFSM_next <= sPushUp;
+                        wFSM_next = sPushUp;
                     else if (iPushDown == 1)
-                        wFSM_next <= sPushDown;
+                        wFSM_next = sPushDown;
                     else if (wPushLeft == 1)
-                        wFSM_next <= sPushLeft;
+                        wFSM_next = sPushLeft;
                     else if (wPushRight == 1)
-                        wFSM_next <= sPushRight;
+                        wFSM_next = sPushRight;
                     else if (wPushShoot == 1)
-                        wFSM_next <= sPushRight;
+                        wFSM_next = sPushShoot;
                     else
-                        wFSM_next <= sIdle;
+                        wFSM_next = sIdle;
                   end
                   
                   
       sPushUp:    if (wPushUp == 1)
-                        wFSM_next <= sPushUp;
+                        wFSM_next = sPushUp;
                   else
-                        wFSM_next <= sIdle;
+                        wFSM_next = sIdle;
                     
       sPushDown:  if (wPushDown == 1)
-                        wFSM_next <= sPushDown;
+                        wFSM_next = sPushDown;
                   else
-                        wFSM_next <= sIdle;
+                        wFSM_next = sIdle;
                     
       sPushLeft:  if (wPushLeft == 1)
-                        wFSM_next <= sPushLeft;
+                        wFSM_next = sPushLeft;
                   else
-                        wFSM_next <= sIdle;
+                        wFSM_next = sIdle;
                     
       sPushRight: if (wPushRight == 1)
-                        wFSM_next <= sPushRight;
+                        wFSM_next = sPushRight;
                   else
                         wFSM_next <= sIdle;
       sPushShoot: if (wPushShoot == 1)
-                        wFSM_next <= sPushShoot;
+                        wFSM_next = sPushShoot;
                   else 
-                        wFSM_next <= sIdle;
+                        wFSM_next = sIdle;
    
-      default: wFSM_next <= sInit;
+      default: wFSM_next = sInit;
     endcase
   end
  
 
 
   wire wFramePulse;
+
+  reg [9:0] r_oShapeX;  
   reg rTurretActive;
-  reg [9:0] r_oShapeX;
   reg [7:0] r_oTurretAngle;
   reg  [9:0] r_oTurretX, r_oTurretY;
-  reg  [9:0] r_oBulletX, r_oBulletY;
+   
   wire [9:0] oGroundY;
   wire [9:0] TankCenterX =  r_oShapeX + iShapeSize/2;
-  parameter FrameCounterLIM = 300;
-  parameter Bullet_bits = $clog2(bulletFrameCounterLIM)
-  reg [Bullet_bits:0] r_BulletFrameCounter;
+
+
                   
   timer_1s #(
     .CLK_FREQ(800 * 525) // for updating once per frame each, one pixel per clock cyle => H_TOT*V_TOT = total amount of cycles per frame
@@ -117,18 +118,34 @@ module shapeFSM #(
     .iEn(1),
     .oQ(wFramePulse)
   );
+  localparam FrameCounterLIM = 300;
+  localparam Bullet_bits = $clog2(FrameCounterLIM);
+  reg signed [7:0] vx_lut [0:180];
+  reg signed [7:0] vy_lut [0:180];
 
-  counter #(.LIM(FrameCounterLIM)) counter_inst(.iClk(iClk), .iRst(iRst), .iEn(wFramePulse&&rTurretActive), oQ(r_BulletFrameCounter));
+  initial begin
+        $readmemh("vx_lut.mem", vx_lut);
+        $readmemh("vy_lut.mem", vy_lut);
+  end
+  reg signed [10:0] r_oBulletX, r_oBulletY; // singed => so it can go above the screen and come back
+  reg signed [10:0] rVx, rVy;
+  wire [Bullet_bits:0] w_BulletFrameCounter;
+  counter #(.LIM(FrameCounterLIM)) counter_inst(.iClk(iClk), .iRst(iRst), .iEn(wFramePulse&&rTurretActive), .oQ(r_BulletFrameCounter));
   
   ground_y ground_y_inst(.iX(TankCenterX), .oGroundY(oGroundY));
   
   
   
   always @(posedge iClk)
-begin
+  begin
     if (rFSM_current == sInit) begin
         r_oShapeX <= start_x;
         r_oTurretAngle <= 40;
+        r_oBulletX <= 0;
+        r_oBulletY <= 0;
+        rVx <= 0;
+        rVy <= 0;
+        rTurretActive <= 0;
     end
    
     else if (wFramePulse) begin
@@ -147,7 +164,7 @@ begin
         end
         
         else if (rFSM_current == sPushDown) begin
-                if (r_oTurretAngle -20 >= 0)
+                if (r_oTurretAngle >= 20)
                     r_oTurretAngle <= r_oTurretAngle - 1;
     
         end
@@ -160,6 +177,21 @@ begin
                 if (r_oShapeX + increase <= 576) 
                     r_oShapeX <=  r_oShapeX + increase;
         end
+        
+        if (rFSM_current == sPushShoot) begin
+            r_oBulletX <= r_oTurretX;
+            r_oBulletY <= r_oTurretY;
+            rVx      <= vx_lut[r_oTurretAngle];
+            rVy      <= vy_lut[r_oTurretAngle];
+        end
+        
+        else begin
+            r_oBulletX <= r_oBulletX + rVx;
+            r_oBulletY <= r_oBulletY + rVy;
+            rVy      <= rVy + 1;
+        
+        end
+        
 
     end
     r_oTurretX <= TankCenterX + 18 - (r_oTurretAngle / 5);
@@ -177,9 +209,8 @@ end
     assign oTurretAngle = r_oTurretAngle;
     assign oTurretX     = r_oTurretX;
     assign oTurretY     = r_oTurretY;
-    
-    assign oBulletX = r_oBulletX;
-    assign oBulletY = r_oBulletY;
+    assign oBulletX = r_oBulletX[9:0]; // removing the bits that are for signed numbers
+    assign oBulletY = r_oBulletY[9:0];
   
 endmodule
 
