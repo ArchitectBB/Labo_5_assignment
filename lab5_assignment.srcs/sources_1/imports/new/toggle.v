@@ -20,7 +20,7 @@ always @(posedge iClk) begin
 if (iRst == 1)
     oToggle <= 0;
 else if (wCntOut==CLK_FREQ-1) begin
-    oToggle = ~oToggle;
+    oToggle <= ~oToggle;
 end
 
 end
