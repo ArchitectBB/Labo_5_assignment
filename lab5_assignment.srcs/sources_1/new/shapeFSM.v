@@ -175,7 +175,7 @@ module shapeFSM #(
                     r_oShapeX <= r_oShapeX - increase;
         end
         else if (rFSM_current == sPushRight) begin
-                if (r_oShapeX + increase <= 576) 
+                if (r_oShapeX + increase <= 640 - 4 - iShapeSize) 
                     r_oShapeX <=  r_oShapeX + increase;
         end
 
