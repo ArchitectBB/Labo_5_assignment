@@ -2,10 +2,7 @@
 
 module shapeFSM #(
     parameter CLK_FREQ = 25_000_000,
-    parameter start_x = 290,
-    parameter bullet_gravity = 0.25,
-    parameter bullet_power = 10
-    
+    parameter start_x = 290
     )
     (
     input  wire iClk, iRst, 
@@ -118,8 +115,6 @@ module shapeFSM #(
     .iEn(1),
     .oQ(wFramePulse)
   );
-  localparam FrameCounterLIM = 300;
-  localparam Bullet_bits = $clog2(FrameCounterLIM);
   reg signed [7:0] vx_lut [0:180];
   reg signed [7:0] vy_lut [0:180];
 
@@ -130,7 +125,6 @@ module shapeFSM #(
   reg rBulletActive;
   reg signed [10:0] r_oBulletX, r_oBulletY; // singed => so it can go above the screen and come back
   reg signed [10:0] rVx, rVy;
-  wire [Bullet_bits:0] w_BulletFrameCounter;
   
   ground_y ground_y_inst(.iX(TankCenterX), .oGroundY(oGroundY));
   
