@@ -56,7 +56,7 @@ module shapeFSM #(
       sIdle:      begin
                     if (wPushUp == 1)
                         wFSM_next = sPushUp;
-                    else if (iPushDown == 1)
+                    else if (wPushDown == 1)
                         wFSM_next = sPushDown;
                     else if (wPushLeft == 1)
                         wFSM_next = sPushLeft;
@@ -87,7 +87,7 @@ module shapeFSM #(
       sPushRight: if (wPushRight == 1)
                         wFSM_next = sPushRight;
                   else
-                        wFSM_next <= sIdle;
+                        wFSM_next = sIdle;
       sPushShoot: if (wPushShoot == 1)
                         wFSM_next = sPushShoot;
                   else 
@@ -102,7 +102,7 @@ module shapeFSM #(
   wire wFramePulse;
 
   reg [9:0] r_oShapeX;  
-  reg rTurretActive;
+
   reg [7:0] r_oTurretAngle;
   reg  [9:0] r_oTurretX, r_oTurretY;
    
@@ -128,10 +128,10 @@ module shapeFSM #(
         $readmemh("vx_lut.mem", vx_lut);
         $readmemh("vy_lut.mem", vy_lut);
   end
+  reg rBulletActive;
   reg signed [10:0] r_oBulletX, r_oBulletY; // singed => so it can go above the screen and come back
   reg signed [10:0] rVx, rVy;
   wire [Bullet_bits:0] w_BulletFrameCounter;
-  counter #(.LIM(FrameCounterLIM)) counter_inst(.iClk(iClk), .iRst(iRst), .iEn(wFramePulse&&rTurretActive), .oQ(r_BulletFrameCounter));
   
   ground_y ground_y_inst(.iX(TankCenterX), iMap(iMap), .oGroundY(oGroundY));
   
@@ -146,7 +146,8 @@ module shapeFSM #(
         r_oBulletY <= 0;
         rVx <= 0;
         rVy <= 0;
-        rTurretActive <= 0;
+        rBulletActive <= 0;
+        
     end
    
     else if (wFramePulse) begin
@@ -156,7 +157,7 @@ module shapeFSM #(
         end
         
         else if (rFSM_current == sPushShoot) begin
-            rTurretActive <= 1;
+            rBulletActive <= 1;
         end
         else if (rFSM_current == sPushUp) begin
             if (r_oTurretAngle + 20 <= 180)
@@ -178,7 +179,7 @@ module shapeFSM #(
                 if (r_oShapeX + increase <= 576) 
                     r_oShapeX <=  r_oShapeX + increase;
         end
-        
+
         if (rFSM_current == sPushShoot) begin
             r_oBulletX <= r_oTurretX;
             r_oBulletY <= r_oTurretY;
@@ -186,12 +187,21 @@ module shapeFSM #(
             rVy      <= vy_lut[r_oTurretAngle];
         end
         
-        else begin
+        else if (rBulletActive) begin
+            if ((r_oBulletX < 0) || (r_oBulletX >= 640) || (r_oBulletY >= 480)) begin
+                rBulletActive <= 0;   
+            end
             r_oBulletX <= r_oBulletX + rVx;
             r_oBulletY <= r_oBulletY + rVy;
-            rVy      <= rVy + 1;
+            rVy <= rVy + 1;
         
         end
+        else begin
+                r_oBulletX <= r_oTurretX;
+                r_oBulletY <= r_oTurretY;
+        
+        end
+
         
 
     end

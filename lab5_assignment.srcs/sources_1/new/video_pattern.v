@@ -61,14 +61,14 @@ module video_pattern #(
                 r_oGreen <= 255;
                 r_oBlue  <= 150;
             end
-            else if ((oCountH >= iBullet1X && oCountH < iBullet1X + 2) &&
-                     (oCountV >= iBullet1Y && oCountV < iBullet1Y + 2)) begin
+            else if ((oCountH >= iBullet1X && oCountH < iBullet1X + 5) &&
+                     (oCountV >= iBullet1Y && oCountV < iBullet1Y + 5)) begin
                 r_oRed   <= 255;
                 r_oGreen <= 0;
                 r_oBlue  <= 0;
             end
-            else if ((oCountH >= iBullet2X && oCountH < iBullet2X + 2) &&
-                     (oCountV >= iBullet2Y && oCountV < iBullet2Y + 2)) begin
+            else if ((oCountH >= iBullet2X && oCountH < iBullet2X + 5) &&
+                     (oCountV >= iBullet2Y && oCountV < iBullet2Y + 5)) begin
                 r_oRed   <= 255;
                 r_oGreen <= 0;
                 r_oBlue  <= 0;
