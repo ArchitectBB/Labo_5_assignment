@@ -132,8 +132,7 @@ module shapeFSM #(
   reg signed [10:0] r_oBulletX, r_oBulletY; // singed => so it can go above the screen and come back
   reg signed [10:0] rVx, rVy;
   wire [Bullet_bits:0] w_BulletFrameCounter;
-  
-  ground_y ground_y_inst(.iX(TankCenterX), iMap(iMap), .oGroundY(oGroundY));
+  ground_y ground_y_inst(.iX(TankCenterX), .iMap(iMap), .oGroundY(oGroundY));
   
   
 
