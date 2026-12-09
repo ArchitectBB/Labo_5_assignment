@@ -16,6 +16,7 @@ module video_pattern #(
     parameter V_bits = $clog2(V_TOT)
     )(
     input wire iClk, iRst,
+    input wire [34:0] iMap,
     input wire [H_bits-1:0] oCountH,
     input wire [V_bits-1:0] oCountV,
     input wire [9:0] iShape1X, iShape1Y, iTurret1X, iTurret1Y, iBullet1X, iBullet1Y,
