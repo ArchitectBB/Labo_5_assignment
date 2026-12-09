@@ -32,7 +32,7 @@ module video_pattern #(
     
     reg r_oActive;
     wire [9:0] rGroundY;
-    ground_y ground_y_inst(.iX(oCountH), .oGroundY(rGroundY));
+    ground_y ground_y_inst(.iX(oCountH), .iMap(iMap), .oGroundY(rGroundY));
     
     always @(posedge iClk) begin
         if ((oCountH < WIDTH) && (oCountV < HEIGHT)) begin  // <!!! anders tel je 1 pixel te veel <== beginnen tellen van nul
