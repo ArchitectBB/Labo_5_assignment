@@ -16,7 +16,7 @@ module shapeFSM #(
     output wire [9:0] oShapeX, oShapeY,
     output wire [7:0] oTurretAngle,
     output wire [9:0] oTurretX, oTurretY,
-    output wire [9:0] oBulletX, oBulletY
+    output wire [9:0] oBulletX, oBulletY,
     output wire oBulletVisible,
     output reg oHit
     );
@@ -236,6 +236,13 @@ assign wHit = rBulletActive &&
                     r_oShapeX <=  r_oShapeX + increase;
         end
 
+        if (rFSM_current == sPushShoot) begin
+            r_oBulletX <= r_oTurretX;
+            r_oBulletY <= r_oTurretY;
+            rVx      <= vx_lut[r_oTurretAngle];
+            rVy      <= vy_lut[r_oTurretAngle];
+        end
+        
         else if (rBulletActive) begin
             // Bullet hits the enemy tank
             if (wHit) begin
