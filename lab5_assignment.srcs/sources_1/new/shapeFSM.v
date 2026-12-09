@@ -133,10 +133,10 @@ module shapeFSM #(
   wire [Bullet_bits:0] w_BulletFrameCounter;
   counter #(.LIM(FrameCounterLIM)) counter_inst(.iClk(iClk), .iRst(iRst), .iEn(wFramePulse&&rTurretActive), .oQ(r_BulletFrameCounter));
   
-  ground_y ground_y_inst(.iX(TankCenterX), .oGroundY(oGroundY));
+  ground_y ground_y_inst(.iX(TankCenterX), iMap(iMap), .oGroundY(oGroundY));
   
   
-  
+
   always @(posedge iClk)
   begin
     if (rFSM_current == sInit) begin
