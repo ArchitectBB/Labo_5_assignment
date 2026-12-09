@@ -9,7 +9,8 @@ module shapeFSM #(
     )
     (
     input  wire iClk, iRst, 
-    input wire [5:0] iShapeSize,
+    input  wire [5:0] iShapeSize,
+    input  wire [34:0] iMap,
     input  wire iPushUp, iPushDown, iPushLeft, iPushRight, iPushShoot,
     output wire [9:0] oShapeX, oShapeY,
     output wire [7:0] oTurretAngle,
