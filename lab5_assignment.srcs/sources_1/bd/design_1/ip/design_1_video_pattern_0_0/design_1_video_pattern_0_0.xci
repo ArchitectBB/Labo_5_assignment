@@ -64,6 +64,7 @@
       "ports": {
         "iClk": [ { "direction": "in" } ],
         "iRst": [ { "direction": "in" } ],
+        "iMap": [ { "direction": "in", "size_left": "34", "size_right": "0" } ],
         "oCountH": [ { "direction": "in", "size_left": "9", "size_right": "0" } ],
         "oCountV": [ { "direction": "in", "size_left": "9", "size_right": "0" } ],
         "iShape1X": [ { "direction": "in", "size_left": "9", "size_right": "0" } ],
@@ -90,5 +91,5 @@
       }
     }
   },
-  "checksum": "5dd0b8ab"
+  "checksum": "4385d624"
 }

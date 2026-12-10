@@ -23,8 +23,8 @@ module terrain_generator (
 
         if (iRst && !rPrevRst) begin
             oMap <= {random_height(rLfsr[31:25]),
-                     random_height(rLfsr[27:21]),
-                     random_height(rLfsr[20:14]),
+                     random_height(rLfsr[25:19]),
+                     random_height(rLfsr[19:13]),
                      random_height(rLfsr[13:7]),
                      random_height(rLfsr[6:0])};
         end

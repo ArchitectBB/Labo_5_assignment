@@ -46,6 +46,8 @@
         "iRst": [ { "direction": "in" } ],
         "iShapeSize": [ { "direction": "in", "size_left": "5", "size_right": "0" } ],
         "iMap": [ { "direction": "in", "size_left": "34", "size_right": "0" } ],
+        "iEnemyX": [ { "direction": "in", "size_left": "9", "size_right": "0" } ],
+        "iEnemyY": [ { "direction": "in", "size_left": "9", "size_right": "0" } ],
         "iPushUp": [ { "direction": "in" } ],
         "iPushDown": [ { "direction": "in" } ],
         "iPushLeft": [ { "direction": "in" } ],
@@ -57,9 +59,11 @@
         "oTurretX": [ { "direction": "out", "size_left": "9", "size_right": "0" } ],
         "oTurretY": [ { "direction": "out", "size_left": "9", "size_right": "0" } ],
         "oBulletX": [ { "direction": "out", "size_left": "9", "size_right": "0" } ],
-        "oBulletY": [ { "direction": "out", "size_left": "9", "size_right": "0" } ]
+        "oBulletY": [ { "direction": "out", "size_left": "9", "size_right": "0" } ],
+        "oBulletVisible": [ { "direction": "out" } ],
+        "oHit": [ { "direction": "out" } ]
       }
     }
   },
-  "checksum": "9e45ddd4"
+  "checksum": "b212483a"
 }

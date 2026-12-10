@@ -13,7 +13,7 @@ module shapeFSM #(
     output wire [9:0] oShapeX, oShapeY,
     output wire [7:0] oTurretAngle,
     output wire [9:0] oTurretX, oTurretY,
-    output wire [9:0] oBulletX, oBulletY
+    output wire [9:0] oBulletX, oBulletY,
     output wire oBulletVisible,
     output reg oHit
     );
