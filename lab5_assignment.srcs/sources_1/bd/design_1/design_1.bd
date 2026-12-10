@@ -1,14 +1,13 @@
 {
   "design": {
     "design_info": {
-      "boundary_crc": "0x421E886EE250A2D0",
+      "boundary_crc": "0x421E886E9453A1F9",
       "device": "xc7z020clg400-1",
       "gen_directory": "../../../../lab5_assignment.gen/sources_1/bd/design_1",
       "name": "design_1",
       "rev_ctrl_bd_flag": "RevCtrlBdOff",
       "synth_flow_mode": "Hierarchical",
-      "tool_version": "2025.2.1",
-      "validated": "true"
+      "tool_version": "2025.2.1"
     },
     "design_tree": {
       "rgb2dvi_0": "",
@@ -68,47 +67,11 @@
       },
       "oTMDS_Clk_p": {
         "type": "clk",
-        "direction": "O",
-        "parameters": {
-          "FREQ_HZ": {
-            "value": "100000000",
-            "value_src": "default"
-          },
-          "FREQ_TOLERANCE_HZ": {
-            "value": "0",
-            "value_src": "default"
-          },
-          "INSERT_VIP": {
-            "value": "0",
-            "value_src": "default"
-          },
-          "PHASE": {
-            "value": "0.0",
-            "value_src": "default"
-          }
-        }
+        "direction": "O"
       },
       "oTMDS_Clk_n": {
         "type": "clk",
-        "direction": "O",
-        "parameters": {
-          "FREQ_HZ": {
-            "value": "100000000",
-            "value_src": "default"
-          },
-          "FREQ_TOLERANCE_HZ": {
-            "value": "0",
-            "value_src": "default"
-          },
-          "INSERT_VIP": {
-            "value": "0",
-            "value_src": "default"
-          },
-          "PHASE": {
-            "value": "0.0",
-            "value_src": "default"
-          }
-        }
+        "direction": "O"
       },
       "oTMDS_Data_p": {
         "direction": "O",
@@ -124,24 +87,8 @@
         "type": "clk",
         "direction": "I",
         "parameters": {
-          "CLK_DOMAIN": {
-            "value": "design_1_iClk",
-            "value_src": "default"
-          },
           "FREQ_HZ": {
             "value": "125000000"
-          },
-          "FREQ_TOLERANCE_HZ": {
-            "value": "0",
-            "value_src": "default"
-          },
-          "INSERT_VIP": {
-            "value": "0",
-            "value_src": "default"
-          },
-          "PHASE": {
-            "value": "0.0",
-            "value_src": "default"
           }
         }
       },
@@ -159,55 +106,11 @@
       },
       "iTMDS_Clk_p": {
         "type": "clk",
-        "direction": "I",
-        "parameters": {
-          "CLK_DOMAIN": {
-            "value": "design_1_TMDS_Clk_p_0",
-            "value_src": "default"
-          },
-          "FREQ_HZ": {
-            "value": "100000000",
-            "value_src": "default"
-          },
-          "FREQ_TOLERANCE_HZ": {
-            "value": "0",
-            "value_src": "default"
-          },
-          "INSERT_VIP": {
-            "value": "0",
-            "value_src": "default"
-          },
-          "PHASE": {
-            "value": "0.0",
-            "value_src": "default"
-          }
-        }
+        "direction": "I"
       },
       "iTMDS_Clk_n": {
         "type": "clk",
-        "direction": "I",
-        "parameters": {
-          "CLK_DOMAIN": {
-            "value": "design_1_TMDS_Clk_n_0",
-            "value_src": "default"
-          },
-          "FREQ_HZ": {
-            "value": "100000000",
-            "value_src": "default"
-          },
-          "FREQ_TOLERANCE_HZ": {
-            "value": "0",
-            "value_src": "default"
-          },
-          "INSERT_VIP": {
-            "value": "0",
-            "value_src": "default"
-          },
-          "PHASE": {
-            "value": "0.0",
-            "value_src": "default"
-          }
-        }
+        "direction": "I"
       },
       "iTMDS_Data_p": {
         "direction": "I",
@@ -359,21 +262,7 @@
         },
         "ports": {
           "iClk": {
-            "direction": "I",
-            "parameters": {
-              "FREQ_HZ": {
-                "value": "25000000",
-                "value_src": "ip_prop"
-              },
-              "PHASE": {
-                "value": "0.0",
-                "value_src": "ip_prop"
-              },
-              "CLK_DOMAIN": {
-                "value": "/clk_wiz_0_clk_out1",
-                "value_src": "ip_prop"
-              }
-            }
+            "direction": "I"
           },
           "iRst": {
             "direction": "I"
@@ -432,21 +321,7 @@
         },
         "ports": {
           "iClk": {
-            "direction": "I",
-            "parameters": {
-              "FREQ_HZ": {
-                "value": "25000000",
-                "value_src": "ip_prop"
-              },
-              "PHASE": {
-                "value": "0.0",
-                "value_src": "ip_prop"
-              },
-              "CLK_DOMAIN": {
-                "value": "/clk_wiz_0_clk_out1",
-                "value_src": "ip_prop"
-              }
-            }
+            "direction": "I"
           },
           "iRst": {
             "direction": "I"
@@ -526,6 +401,18 @@
             "left": "5",
             "right": "0"
           },
+          "iHit1": {
+            "direction": "I"
+          },
+          "iHit2": {
+            "direction": "I"
+          },
+          "iBullet1Visible": {
+            "direction": "I"
+          },
+          "iBullet2Visible": {
+            "direction": "I"
+          },
           "oBlue": {
             "direction": "O",
             "left": "7",
@@ -560,21 +447,7 @@
         },
         "ports": {
           "iClk": {
-            "direction": "I",
-            "parameters": {
-              "FREQ_HZ": {
-                "value": "25000000",
-                "value_src": "ip_prop"
-              },
-              "PHASE": {
-                "value": "0.0",
-                "value_src": "ip_prop"
-              },
-              "CLK_DOMAIN": {
-                "value": "/clk_wiz_0_clk_out1",
-                "value_src": "ip_prop"
-              }
-            }
+            "direction": "I"
           },
           "iRst": {
             "direction": "I"
@@ -582,6 +455,11 @@
           "iShapeSize": {
             "direction": "I",
             "left": "5",
+            "right": "0"
+          },
+          "iMap": {
+            "direction": "I",
+            "left": "34",
             "right": "0"
           },
           "iPushUp": {
@@ -691,21 +569,7 @@
         },
         "ports": {
           "iClk": {
-            "direction": "I",
-            "parameters": {
-              "FREQ_HZ": {
-                "value": "100000000",
-                "value_src": "default_prop"
-              },
-              "PHASE": {
-                "value": "0.0",
-                "value_src": "default_prop"
-              },
-              "CLK_DOMAIN": {
-                "value": "design_1_dvi2rgb_0_0_PixelClk",
-                "value_src": "default_prop"
-              }
-            }
+            "direction": "I"
           },
           "iRst": {
             "direction": "I"
@@ -775,21 +639,7 @@
         },
         "ports": {
           "iClk": {
-            "direction": "I",
-            "parameters": {
-              "FREQ_HZ": {
-                "value": "25000000",
-                "value_src": "ip_prop"
-              },
-              "PHASE": {
-                "value": "0.0",
-                "value_src": "ip_prop"
-              },
-              "CLK_DOMAIN": {
-                "value": "/clk_wiz_0_clk_out1",
-                "value_src": "ip_prop"
-              }
-            }
+            "direction": "I"
           },
           "iRst": {
             "direction": "I"
@@ -797,6 +647,11 @@
           "iShapeSize": {
             "direction": "I",
             "left": "5",
+            "right": "0"
+          },
+          "iMap": {
+            "direction": "I",
+            "left": "34",
             "right": "0"
           },
           "iPushUp": {
@@ -901,10 +756,10 @@
         "ports": [
           "clk_wiz_0/clk_25",
           "rgb2dvi_0/PixelClk",
-          "video_timings_0/iClk",
-          "video_pattern_0/iClk",
           "player_1_Blue/iClk",
-          "player_2_Green/iClk"
+          "player_2_Green/iClk",
+          "video_pattern_0/iClk",
+          "video_timings_0/iClk"
         ]
       },
       "clk_wiz_0_clk_125": {
@@ -976,13 +831,13 @@
       "iRst_0_1": {
         "ports": [
           "iRst",
-          "video_timings_0/iRst",
           "rgb2dvi_0/aRst",
           "dvi2rgb_0/aRst",
-          "video_decoder_0/iRst",
-          "video_pattern_0/iRst",
           "player_1_Blue/iRst",
-          "player_2_Green/iRst"
+          "player_2_Green/iRst",
+          "video_pattern_0/iRst",
+          "video_decoder_0/iRst",
+          "video_timings_0/iRst"
         ]
       },
       "player_1_Blue_oBulletX": {
@@ -1166,9 +1021,9 @@
       "xlconstant_0_dout": {
         "ports": [
           "iShapeSize/dout",
-          "video_pattern_0/iShapeSize",
           "player_1_Blue/iShapeSize",
-          "player_2_Green/iShapeSize"
+          "player_2_Green/iShapeSize",
+          "video_pattern_0/iShapeSize"
         ]
       },
       "xlconstant_1_dout": {
